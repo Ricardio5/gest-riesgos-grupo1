@@ -1,0 +1,47 @@
+﻿tipo_escenario,codigo_tramo,ubigeo,departamento,provincia,distrito,tipo_peligro,nivel_riesgo,ubigeo_original,estado_ubigeo
+inundacion,23041,,ICA,PISCO/ICA,HUMAY/SALAS,"Flujo de detritos, Erosión fluvial",Alto,110108,sin_match
+inundacion,23041,,ICA,PISCO/ICA,HUMAY/SALAS,"Flujo de detritos, Erosión fluvial",Medio,110108,sin_match
+inundacion,23038,,ICA,PISCO/ICA,HUMAY/SALAS,"Flujo de detritos, Erosión fluvial",Alto,110108,sin_match
+inundacion,18554,,LA LIBERTAD,TRUJILLO,"LAREDO, POROTO Y SIMBAL","Inundación, Erosión fluvial",Muy Alto,130106,sin_match
+inundacion,18775,,LIMA,BARRANCA,"BARRANCA, PATIVILCA","Inundación, Erosión fluvial",Muy Alto,150201,sin_match
+inundacion,18775,,LIMA,BARRANCA,"BARRANCA, PATIVILCA","Inundación, Erosión fluvial",Medio,150201,sin_match
+inundacion,23086,,LIMA,CANETE,MALA/SANTA CRUZ DE FLORES,"Inundación, Flujo de detritos",Alto,,sin_match
+inundacion,23085,,LIMA,CANETE,SAN ANTONIO/MALA,"Inundación, Erosión fluvial",Alto,,sin_match
+inundacion,23085,,LIMA,CANETE,SAN ANTONIO/MALA,"Inundación, Erosión fluvial",Muy Alto,,sin_match
+inundacion,19182,,LIMA,HUARAL,AUCALLAMA-CHANCAY,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19179,,LIMA,HUARAL,AUCALLAMA-CHANCAY,"Inundación, Flujo de detritos",Medio,150604,sin_match
+inundacion,19179,,LIMA,HUARAL,AUCALLAMA-CHANCAY,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19170,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Flujo de detritos, Erosión fluvial",Bajo,150604,sin_match
+inundacion,19169,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19171,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19166,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19175,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19164,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Erosión fluvial",Alto,150604,sin_match
+inundacion,19174,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19165,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19164,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Erosión fluvial",Medio,150604,sin_match
+inundacion,19170,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Flujo de detritos, Erosión fluvial",Muy Alto,150604,sin_match
+inundacion,19173,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19172,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Muy Alto,150604,sin_match
+inundacion,19177,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Alto,150604,sin_match
+inundacion,22581,,LIMA,HUARAL,PACARAOS/SANTA CRUZ DE ANDAMARCA,"Inundación, Erosión fluvial",Bajo,150608,sin_match
+inundacion,18506,,LIMA,LIMA,LURIGANCHO-ATE,Erosión fluvial,Alto,150118,sin_match
+inundacion,18507,,LIMA,LIMA,RICARDO PALMA-SAN MATEO DE OTAO,Erosión fluvial,Alto,150714,sin_match
+movimiento_masa,23041,,ICA,PISCO/ICA,HUMAY/SALAS,"Flujo de detritos, Erosión fluvial",Muy Alto,110108,sin_match
+movimiento_masa,23038,,ICA,PISCO/ICA,HUMAY/SALAS,"Flujo de detritos, Erosión fluvial",Muy Alto,110108,sin_match
+movimiento_masa,23086,,LIMA,CANETE,MALA/SANTA CRUZ DE FLORES,"Inundación, Flujo de detritos",Bajo,,sin_match
+movimiento_masa,19182,,LIMA,HUARAL,AUCALLAMA-CHANCAY,"Inundación, Flujo de detritos",Bajo,150604,sin_match
+movimiento_masa,19179,,LIMA,HUARAL,AUCALLAMA-CHANCAY,"Inundación, Flujo de detritos",Medio,150604,sin_match
+movimiento_masa,19170,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Flujo de detritos, Erosión fluvial",Medio,150604,sin_match
+movimiento_masa,19169,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Bajo,150604,sin_match
+movimiento_masa,19171,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Medio,150604,sin_match
+movimiento_masa,19169,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Medio,150604,sin_match
+movimiento_masa,19166,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Bajo,150604,sin_match
+movimiento_masa,19175,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Medio,150604,sin_match
+movimiento_masa,19174,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Bajo,150604,sin_match
+movimiento_masa,19165,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Medio,150604,sin_match
+movimiento_masa,19173,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Medio,150604,sin_match
+movimiento_masa,19172,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Bajo,150604,sin_match
+movimiento_masa,19171,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Bajo,150604,sin_match
+movimiento_masa,19177,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Medio,150604,sin_match
+movimiento_masa,19172,,LIMA,HUARAL,AUCALLAMA-HUARAL,"Inundación, Flujo de detritos",Medio,150604,sin_match
