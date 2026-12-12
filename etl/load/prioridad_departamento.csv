@@ -1,0 +1,246 @@
+﻿departamento,peligro,prioridad,distritos,poblacion_2020
+AMAZONAS,inundacion,1,2,38807
+AMAZONAS,inundacion,2,1,12537
+AMAZONAS,inundacion,3,3,47399
+AMAZONAS,inundacion,4,78,328063
+ANCASH,inundacion,2,1,1394
+ANCASH,inundacion,3,31,379178
+ANCASH,inundacion,4,134,800066
+APURIMAC,inundacion,2,10,46708
+APURIMAC,inundacion,3,30,207030
+APURIMAC,inundacion,4,44,176998
+AREQUIPA,inundacion,3,5,34181
+AREQUIPA,inundacion,4,104,1463257
+AYACUCHO,inundacion,2,2,24450
+AYACUCHO,inundacion,3,6,38326
+AYACUCHO,inundacion,4,111,605437
+CAJAMARCA,inundacion,1,2,26678
+CAJAMARCA,inundacion,2,9,144727
+CAJAMARCA,inundacion,3,28,745563
+CAJAMARCA,inundacion,4,88,536743
+CALLAO,inundacion,3,1,512386
+CALLAO,inundacion,4,6,617468
+CUSCO,inundacion,2,7,74633
+CUSCO,inundacion,3,34,367516
+CUSCO,inundacion,4,71,914926
+HUANCAVELICA,inundacion,2,5,83945
+HUANCAVELICA,inundacion,3,15,42820
+HUANCAVELICA,inundacion,4,80,238552
+HUANUCO,inundacion,2,2,18913
+HUANUCO,inundacion,3,11,99308
+HUANUCO,inundacion,4,71,642046
+ICA,inundacion,3,20,657917
+ICA,inundacion,4,23,317265
+JUNIN,inundacion,2,5,157722
+JUNIN,inundacion,3,7,189121
+JUNIN,inundacion,4,112,1014624
+LA LIBERTAD,inundacion,1,1,7663
+LA LIBERTAD,inundacion,2,13,339110
+LA LIBERTAD,inundacion,3,15,1003058
+LA LIBERTAD,inundacion,4,54,666940
+LAMBAYEQUE,inundacion,2,12,297403
+LAMBAYEQUE,inundacion,3,18,949298
+LAMBAYEQUE,inundacion,4,8,64084
+LIMA,inundacion,2,1,13163
+LIMA,inundacion,3,3,810997
+LIMA,inundacion,4,167,9804310
+LORETO,inundacion,1,4,34826
+LORETO,inundacion,2,23,441718
+LORETO,inundacion,3,13,408203
+LORETO,inundacion,4,13,142812
+MADRE DE DIOS,inundacion,3,4,140249
+MADRE DE DIOS,inundacion,4,7,33562
+MOQUEGUA,inundacion,3,1,3014
+MOQUEGUA,inundacion,4,19,189726
+PASCO,inundacion,2,5,66888
+PASCO,inundacion,3,8,77229
+PASCO,inundacion,4,16,127787
+PIURA,inundacion,1,1,5628
+PIURA,inundacion,2,16,575471
+PIURA,inundacion,3,19,1074671
+PIURA,inundacion,4,29,392184
+PUNO,inundacion,1,1,13536
+PUNO,inundacion,2,11,85725
+PUNO,inundacion,3,29,276235
+PUNO,inundacion,4,69,862501
+SAN MARTIN,inundacion,1,1,5542
+SAN MARTIN,inundacion,2,5,35787
+SAN MARTIN,inundacion,3,15,241642
+SAN MARTIN,inundacion,4,56,616677
+TACNA,inundacion,3,3,140749
+TACNA,inundacion,4,25,230225
+TUMBES,inundacion,3,4,183722
+TUMBES,inundacion,4,9,67799
+UCAYALI,inundacion,2,7,88644
+UCAYALI,inundacion,3,7,376442
+UCAYALI,inundacion,4,3,124024
+AMAZONAS,movimiento_masa,1,29,123900
+AMAZONAS,movimiento_masa,2,33,192413
+AMAZONAS,movimiento_masa,3,22,110493
+ANCASH,movimiento_masa,1,39,136492
+ANCASH,movimiento_masa,2,62,275195
+ANCASH,movimiento_masa,3,51,446347
+ANCASH,movimiento_masa,4,14,322604
+APURIMAC,movimiento_masa,1,3,12395
+APURIMAC,movimiento_masa,2,24,86951
+APURIMAC,movimiento_masa,3,29,186105
+APURIMAC,movimiento_masa,4,28,145285
+AREQUIPA,movimiento_masa,1,2,3452
+AREQUIPA,movimiento_masa,2,11,16750
+AREQUIPA,movimiento_masa,3,39,88636
+AREQUIPA,movimiento_masa,4,57,1388600
+AYACUCHO,movimiento_masa,1,38,162093
+AYACUCHO,movimiento_masa,2,35,133620
+AYACUCHO,movimiento_masa,3,30,201672
+AYACUCHO,movimiento_masa,4,16,170828
+CAJAMARCA,movimiento_masa,1,96,903834
+CAJAMARCA,movimiento_masa,2,25,282707
+CAJAMARCA,movimiento_masa,3,6,267170
+CALLAO,movimiento_masa,4,7,1129854
+CUSCO,movimiento_masa,1,22,180291
+CUSCO,movimiento_masa,2,48,435503
+CUSCO,movimiento_masa,3,31,644068
+CUSCO,movimiento_masa,4,11,97213
+HUANCAVELICA,movimiento_masa,1,33,162055
+HUANCAVELICA,movimiento_masa,2,45,122324
+HUANCAVELICA,movimiento_masa,3,19,60928
+HUANCAVELICA,movimiento_masa,4,3,20010
+HUANUCO,movimiento_masa,1,28,167065
+HUANUCO,movimiento_masa,2,23,127011
+HUANUCO,movimiento_masa,3,19,313285
+HUANUCO,movimiento_masa,4,14,152906
+ICA,movimiento_masa,3,17,257356
+ICA,movimiento_masa,4,26,717826
+JUNIN,movimiento_masa,1,7,48501
+JUNIN,movimiento_masa,2,28,383135
+JUNIN,movimiento_masa,3,36,329943
+JUNIN,movimiento_masa,4,53,599888
+LA LIBERTAD,movimiento_masa,1,37,287198
+LA LIBERTAD,movimiento_masa,2,20,288764
+LA LIBERTAD,movimiento_masa,3,4,79500
+LA LIBERTAD,movimiento_masa,4,22,1361309
+LAMBAYEQUE,movimiento_masa,1,3,40940
+LAMBAYEQUE,movimiento_masa,3,1,19629
+LAMBAYEQUE,movimiento_masa,4,34,1250216
+LIMA,movimiento_masa,1,1,1027
+LIMA,movimiento_masa,2,31,187413
+LIMA,movimiento_masa,3,61,3646352
+LIMA,movimiento_masa,4,78,6793678
+LORETO,movimiento_masa,1,1,6200
+LORETO,movimiento_masa,2,2,26457
+LORETO,movimiento_masa,3,2,15485
+LORETO,movimiento_masa,4,48,979417
+MADRE DE DIOS,movimiento_masa,4,11,173811
+MOQUEGUA,movimiento_masa,2,8,10567
+MOQUEGUA,movimiento_masa,3,7,89599
+MOQUEGUA,movimiento_masa,4,5,92574
+PASCO,movimiento_masa,1,12,70169
+PASCO,movimiento_masa,2,11,120143
+PASCO,movimiento_masa,3,3,53423
+PASCO,movimiento_masa,4,3,28169
+PIURA,movimiento_masa,1,23,298023
+PIURA,movimiento_masa,2,6,183213
+PIURA,movimiento_masa,3,2,122000
+PIURA,movimiento_masa,4,34,1444718
+PUNO,movimiento_masa,1,26,237757
+PUNO,movimiento_masa,2,39,318537
+PUNO,movimiento_masa,3,27,264145
+PUNO,movimiento_masa,4,18,417558
+SAN MARTIN,movimiento_masa,1,5,48139
+SAN MARTIN,movimiento_masa,2,19,228998
+SAN MARTIN,movimiento_masa,3,26,258203
+SAN MARTIN,movimiento_masa,4,27,364308
+TACNA,movimiento_masa,2,2,3044
+TACNA,movimiento_masa,3,11,49044
+TACNA,movimiento_masa,4,15,318886
+TUMBES,movimiento_masa,3,7,58552
+TUMBES,movimiento_masa,4,6,192969
+UCAYALI,movimiento_masa,3,1,39732
+UCAYALI,movimiento_masa,4,16,549378
+AMAZONAS,general,1,30,141860
+AMAZONAS,general,2,33,192413
+AMAZONAS,general,3,21,92533
+ANCASH,general,1,39,136492
+ANCASH,general,2,62,275195
+ANCASH,general,3,53,466418
+ANCASH,general,4,12,302533
+APURIMAC,general,1,3,12395
+APURIMAC,general,2,25,90173
+APURIMAC,general,3,38,291192
+APURIMAC,general,4,18,36976
+AREQUIPA,general,1,2,3452
+AREQUIPA,general,2,11,16750
+AREQUIPA,general,3,40,95765
+AREQUIPA,general,4,56,1381471
+AYACUCHO,general,1,38,162093
+AYACUCHO,general,2,36,141837
+AYACUCHO,general,3,29,193455
+AYACUCHO,general,4,16,170828
+CAJAMARCA,general,1,96,903834
+CAJAMARCA,general,2,25,282707
+CAJAMARCA,general,3,6,267170
+CALLAO,general,3,1,512386
+CALLAO,general,4,6,617468
+CUSCO,general,1,22,180291
+CUSCO,general,2,48,435503
+CUSCO,general,3,33,654615
+CUSCO,general,4,9,86666
+HUANCAVELICA,general,1,33,162055
+HUANCAVELICA,general,2,45,122324
+HUANCAVELICA,general,3,19,60928
+HUANCAVELICA,general,4,3,20010
+HUANUCO,general,1,28,167065
+HUANUCO,general,2,25,145924
+HUANUCO,general,3,20,315293
+HUANUCO,general,4,11,131985
+ICA,general,3,30,700437
+ICA,general,4,13,274745
+JUNIN,general,1,7,48501
+JUNIN,general,2,29,390683
+JUNIN,general,3,35,322395
+JUNIN,general,4,53,599888
+LA LIBERTAD,general,1,38,294861
+LA LIBERTAD,general,2,31,530331
+LA LIBERTAD,general,3,10,869250
+LA LIBERTAD,general,4,4,322329
+LAMBAYEQUE,general,1,3,40940
+LAMBAYEQUE,general,2,11,283826
+LAMBAYEQUE,general,3,18,953815
+LAMBAYEQUE,general,4,6,32204
+LIMA,general,1,1,1027
+LIMA,general,2,32,200576
+LIMA,general,3,64,4457349
+LIMA,general,4,74,5969518
+LORETO,general,1,5,41026
+LORETO,general,2,24,461975
+LORETO,general,3,12,389688
+LORETO,general,4,12,134870
+MADRE DE DIOS,general,3,4,140249
+MADRE DE DIOS,general,4,7,33562
+MOQUEGUA,general,2,8,10567
+MOQUEGUA,general,3,7,89599
+MOQUEGUA,general,4,5,92574
+PASCO,general,1,12,70169
+PASCO,general,2,11,120143
+PASCO,general,3,4,70512
+PASCO,general,4,2,11080
+PIURA,general,1,24,303651
+PIURA,general,2,18,580277
+PIURA,general,3,13,956607
+PIURA,general,4,10,207419
+PUNO,general,1,27,251293
+PUNO,general,2,41,328400
+PUNO,general,3,25,249977
+PUNO,general,4,17,408327
+SAN MARTIN,general,1,6,53681
+SAN MARTIN,general,2,21,235564
+SAN MARTIN,general,3,31,359745
+SAN MARTIN,general,4,19,250658
+TACNA,general,2,2,3044
+TACNA,general,3,13,189108
+TACNA,general,4,13,178822
+TUMBES,general,3,11,242274
+TUMBES,general,4,2,9247
+UCAYALI,general,2,7,88644
+UCAYALI,general,3,7,376442
+UCAYALI,general,4,3,124024
