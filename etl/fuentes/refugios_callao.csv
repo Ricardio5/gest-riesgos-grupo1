@@ -1,0 +1,304 @@
+﻿osm_id,nombre,tipo,latitud,longitud,ubigeo,categoria
+node_1846296869,Clinica Santisima Virgen del Rosario,clinic,-12.018399,-77.097839,070101,apoyo_emergencia
+node_1847677433,Instituto Tecnológico Pesquero del Perú -ITP,college,-11.989382,-77.127644,070101,local_techado
+node_1847694552,Piscina Municipal del Callao Manuel Carpio,sports_centre,-12.064506,-77.149361,070101,recinto_deportivo
+node_1907974277,CETPRO Miguel Grau,college,-12.02308,-77.1379,070101,local_techado
+node_1907990346,Educación Magisterial Paulo VI,college,-12.052652,-77.130077,070101,local_techado
+node_1908558295,CETPRO Virgen de Guadalupe,college,-12.010638,-77.094594,070101,local_techado
+node_4053604100,Señor del Mar,school,-12.056688,-77.132296,070101,local_techado
+node_4108170702,Centro de Informatica UCH,college,-12.04893,-77.078191,070101,local_techado
+node_4112376978,José Gálvez,school,-12.056784,-77.136004,070101,local_techado
+node_4112376985,Institución Educativa 5007 Nuestra Señora De Guadalupe,school,-12.052526,-77.140148,070101,local_techado
+node_4118120489,IEP Corazón de Jesúis,school,-12.020946,-77.093004,070101,local_techado
+node_4346222751,Clinicas Lima Tambo,clinic,-12.049189,-77.111289,070101,apoyo_emergencia
+node_4346222780,Acdent,clinic,-12.053835,-77.119744,070101,apoyo_emergencia
+node_4346324624,Policlinico Callao,clinic,-12.059734,-77.135485,070101,apoyo_emergencia
+node_4346612161,Servicio Médico Social,clinic,-12.059929,-77.135005,070101,apoyo_emergencia
+node_4346630736,Multilab,clinic,-12.060389,-77.138096,070101,apoyo_emergencia
+node_4365370196,Personal Cross,sports_centre,-12.016254,-77.097208,070101,recinto_deportivo
+node_4368390912,Centro Medico,clinic,-12.014492,-77.09407,070101,apoyo_emergencia
+node_4368390924,Life Gym,sports_centre,-12.014255,-77.094187,070101,recinto_deportivo
+node_4368433911,JL Gym,sports_centre,-12.005964,-77.098959,070101,recinto_deportivo
+node_4368433919,Policlinico Domixicos,clinic,-12.005602,-77.099196,070101,apoyo_emergencia
+node_4368566258,Power Gym,sports_centre,-12.018626,-77.097709,070101,recinto_deportivo
+node_4415134291,School sin nombre,school,-11.976872,-77.116004,070101,local_techado
+node_4673881489,School sin nombre,school,-12.000912,-77.108541,070101,local_techado
+node_5077935105,Señor de los Milagros,school,-12.058316,-77.124231,070101,local_techado
+node_5437304221,El Buen Saber,college,-11.997615,-77.108147,070101,local_techado
+node_5560304762,Institución Educativa 5136 Fernando Belaunde Terry,school,-12.010849,-77.135813,070101,local_techado
+node_5560306245,Institución Educativa 5037 Almirante Miguel Grau,school,-12.022804,-77.137408,070101,local_techado
+node_5560309809,Institución Educativa 5003 - Virgen De La I. Concepcion,school,-12.063171,-77.143407,070101,local_techado
+node_5560314988,Institución Educativa 4003 Santa Maria Mazzarello,school,-12.056433,-77.142217,070101,local_techado
+node_5560314989,Institución Educativa 5045 Maria Reiche,school,-12.047087,-77.134816,070101,local_techado
+node_5560314990,Institución Educativa 5001 Luisa De Sabogal,school,-12.060484,-77.1445,070101,local_techado
+node_5560314991,Institución Educativa 5006 Alberto Secada,school,-12.058681,-77.140297,070101,local_techado
+node_5560314994,Institución Educativa 5046 - Jose Galvez Egusquiza,school,-12.043982,-77.124321,070101,local_techado
+node_5560314995,Institución Educativa 5005 Genmo Don Jose De San Martin,school,-12.059487,-77.1372,070101,local_techado
+node_5560349077,Institución Educativa Jesus Divino Redentor,school,-11.972407,-77.116301,070101,local_techado
+node_5560356555,Institución Educativa Los Olivos De Santa Rosa,school,-11.997299,-77.111301,070101,local_techado
+node_5560356556,Institución Educativa 5083 San Martin De Porres,school,-12.010305,-77.105095,070101,local_techado
+node_5560356557,Institución Educativa Misionero Francisco Penzotti,school,-11.99718,-77.108795,070101,local_techado
+node_5560356559,Institución Educativa 5126 Los Jazmines,school,-12.005574,-77.106126,070101,local_techado
+node_5560356567,Institución Educativa Escuela Del Buen Saber,school,-11.997696,-77.1082,070101,local_techado
+node_5560356570,Institución Educativa Misionero Francisco Penzotti Ii,school,-11.997287,-77.108775,070101,local_techado
+node_5560356572,Institución Educativa Alfagroup,school,-11.997087,-77.111185,070101,local_techado
+node_5562852054,Institución Educativa Santo Domingo,school,-12.007376,-77.094258,070101,local_techado
+node_5562862379,Institución Educativa 5026 Jose Maria Arguedas,school,-12.019808,-77.091502,070101,local_techado
+node_6468051085,Pascal,college,-11.976093,-77.113484,070101,local_techado
+node_10930777291,Politecnico nacional del Callao,sports_centre,-12.042506,-77.099645,070101,recinto_deportivo
+node_11242336073,Escuela Jerusalén,school,-12.041262,-77.100415,070101,local_techado
+node_14404192301,Bertolt Breacht,school,-12.049851,-77.078834,070101,local_techado
+way_31274044,Institución Educativa 5042 - Juan Francisco De La Bodega Y Cuadra,school,-12.045419,-77.113919,070101,local_techado
+way_49239111,Politécnico Nacional de Varones del Callao,school,-12.043304,-77.099605,070101,local_techado
+way_49771305,Institución Educativa 4001 Dos De Mayo,school,-12.063436,-77.152491,070101,local_techado
+way_180510687,Estadio Manuel C. Dulanto,stadium,-12.04262,-77.105685,070101,recinto_deportivo
+way_186427773,Institución Educativa 5049 Emma Dettmann De Gutierrez,school,-12.050495,-77.094911,070101,local_techado
+way_194801875,Institución Educativa 4008 Nuestra Señora de Fátima,school,-12.052597,-77.108404,070101,local_techado
+way_237155572,Institución Educativa 4007 Virgen Del Pilar,school,-12.054839,-77.11236,070101,local_techado
+way_238497668,Institución Educativa 4006 Santa Rosa de América,school,-12.056134,-77.116146,070101,local_techado
+way_239175266,Institución Educativa 5076 Nuestra Señora de las Mercedes,school,-11.942949,-77.132929,070101,local_techado
+way_281703429,Colegio San José Maristas,school,-12.056051,-77.127661,070101,local_techado
+way_298242377,Escuela Nacional de Marina Mercante,college,-12.066649,-77.156274,070101,local_techado
+way_318317114,Compañía de Bomberos Salvadora Callao Nº 9,fire_station,-12.063009,-77.145597,070101,apoyo_emergencia
+way_318318108,Compañía de Bomberos Unión Chalaca Nº 1,fire_station,-12.058216,-77.14307,070101,apoyo_emergencia
+way_318320009,Compañía de Bomberos Perú Nº 18,fire_station,-12.059646,-77.140035,070101,apoyo_emergencia
+way_338498373,Institución Educativa 4016 Néstor Gambeta Bonatti,school,-12.043533,-77.113823,070101,local_techado
+way_360085708,APEIRON,college,-12.027084,-77.093518,070101,local_techado
+way_360086798,Institución Educativa 5092 Santa Rosa De Lima,school,-12.023518,-77.101308,070101,local_techado
+way_360350608,Niño Jesús de Chaperito,school,-12.021019,-77.095729,070101,local_techado
+way_360353512,Colegio Nacional 5026 Jose María Arguedas,college,-12.019985,-77.092034,070101,local_techado
+way_369932477,Colegio América Kinder,school,-12.058145,-77.125155,070101,local_techado
+way_396765479,IE República de Venezuela,school,-12.052473,-77.130519,070101,local_techado
+way_396817458,School sin nombre,school,-12.041376,-77.115492,070101,local_techado
+way_398806884,María Auxiliadora,school,-12.055891,-77.141799,070101,local_techado
+way_402964860,Colegio Don Bosco,school,-12.054353,-77.137677,070101,local_techado
+way_408914429,Institución Educativa Bertolt Brecht,school,-12.049137,-77.078592,070101,local_techado
+way_409353337,Institución Educativa 5048 Mariscal Ramón Castilla,school,-12.041531,-77.123562,070101,local_techado
+way_409652785,Juanito Bosco,school,-12.024172,-77.133182,070101,local_techado
+way_409652786,Institución Educativa 5082 Sarita Colonia,school,-12.023738,-77.132972,070101,local_techado
+way_420078496,Hospital Alberto Leopoldo Barton Thompson,hospital,-12.048324,-77.10771,070101,apoyo_emergencia
+way_421930260,Heroinas Toledo,school,-12.061978,-77.135756,070101,local_techado
+way_421930261,Jorge Basadre,school,-12.062531,-77.135537,070101,local_techado
+way_434965961,Centro de Salud Santa Fe,clinic,-12.053945,-77.123258,070101,apoyo_emergencia
+way_435391966,Ángeles de Fátima,school,-12.055113,-77.107506,070101,local_techado
+way_436270526,Universidad César Vallejo,university,-12.049691,-77.12362,070101,local_techado
+way_436276300,Angeles de Fatima,school,-12.054976,-77.106815,070101,local_techado
+way_436276303,Virgen de la Puerta,school,-12.054928,-77.106349,070101,local_techado
+way_436284598,I.E.P. Señor Del Mar,school,-12.057003,-77.131872,070101,local_techado
+way_436284599,Colegio Lawrence Kohlberg,school,-12.057728,-77.130547,070101,local_techado
+way_436285267,Asociación Peruana Mujer y Familia,clinic,-12.062434,-77.137825,070101,apoyo_emergencia
+way_436314834,Ortopedia Peruana,clinic,-12.062976,-77.133962,070101,apoyo_emergencia
+way_436314835,Ortopedia Nany's,clinic,-12.062765,-77.133915,070101,apoyo_emergencia
+way_436314836,Ortopedia Dextre,clinic,-12.062726,-77.133919,070101,apoyo_emergencia
+way_436315744,Ortopedia Señor Cautivo de Ayabaca,clinic,-12.062699,-77.133924,070101,apoyo_emergencia
+way_436315746,Ortopedia Ramirez,clinic,-12.062672,-77.133929,070101,apoyo_emergencia
+way_436315747,Ortopedia Cachito,clinic,-12.062643,-77.133934,070101,apoyo_emergencia
+way_436315750,Ortopedia Vargas Zaorva,clinic,-12.062483,-77.133973,070101,apoyo_emergencia
+way_436426916,Centro Educativo Especial Particular Divino Jesús,school,-12.061576,-77.136008,070101,local_techado
+way_436426923,Laboratorio Clinico Weys,clinic,-12.062724,-77.140428,070101,apoyo_emergencia
+way_436436651,Policlínico Alberto Leopoldo Barton Thompson,clinic,-12.060656,-77.143524,070101,apoyo_emergencia
+way_437545345,Ana María Javouhey,school,-12.031996,-77.096797,070101,local_techado
+way_437545411,Institución Educativa 3090 Franco Peruano,school,-12.031673,-77.097936,070101,local_techado
+way_437545566,CEP Santa Cruz,school,-12.031511,-77.097431,070101,local_techado
+way_438467325,Institución Educativa 5099 Ricardo Palma,school,-12.020163,-77.099634,070101,local_techado
+way_438472795,Institución Educativa 5095 Julio Ramón Ribeyro,school,-12.025036,-77.096467,070101,local_techado
+way_438654289,Academia Talentus,school,-12.006272,-77.103409,070101,local_techado
+way_438881158,Talentus,school,-12.003348,-77.105301,070101,local_techado
+way_439025537,Escuela de Talentos,college,-12.012012,-77.104438,070101,local_techado
+way_439027735,IEP Madre Teresa de Calcuta,school,-12.005145,-77.108066,070101,local_techado
+way_439027741,Mi Dulce Carito,school,-12.003446,-77.108925,070101,local_techado
+way_439073618,Divino Niño del Milas,school,-12.001174,-77.117156,070101,local_techado
+way_439190489,Colegio Jesús Salvador,school,-12.002275,-77.101443,070101,local_techado
+way_439209875,Clinica Solidaria Mispireta,clinic,-12.00984,-77.097027,070101,apoyo_emergencia
+way_439224088,Chaperito Kinder,school,-12.020333,-77.095871,070101,local_techado
+way_439227119,Sports Centre sin nombre,sports_centre,-12.034018,-77.096138,070101,recinto_deportivo
+way_439227676,I.E.P. María Alvarado,school,-12.026287,-77.094264,070101,local_techado
+way_439229028,Lapiz & Papel,school,-12.020295,-77.095951,070101,local_techado
+way_439627408,Institución Educativa 5079 Jorge Chavez Dartnell,school,-12.017502,-77.096694,070101,local_techado
+way_439627528,Hospital Luis Negreiros Vega,hospital,-12.015589,-77.097873,070101,apoyo_emergencia
+way_439895202,Hospital Chalaco,hospital,-12.020043,-77.102756,070101,apoyo_emergencia
+way_442654797,Institución Educativa 4011 La Taboada de las Fresas,school,-12.002696,-77.112937,070101,local_techado
+way_442654817,Institución Educativa 5089 Virgen Maria,school,-11.999344,-77.108571,070101,local_techado
+way_442654823,Alfredo Rebaza Acosta de Los Jazmines,school,-12.003676,-77.108218,070101,local_techado
+way_442657905,5126,school,-12.005655,-77.106251,070101,local_techado
+way_442657906,Jean Calvin Lefranc,school,-12.00729,-77.103676,070101,local_techado
+way_442666169,Juan Ingunza Valdivia,school,-12.011715,-77.097435,070101,local_techado
+way_442671037,Institución Educativa 5080 Sor Ana de los Ángeles,school,-12.011359,-77.103278,070101,local_techado
+way_446209474,Institución Educativa 5084 - Carlos Phillips,school,-12.017025,-77.090494,070101,local_techado
+way_446209487,Institución Educativa 5085 Ramiro Priale Priale,school,-12.014959,-77.090947,070101,local_techado
+way_446218135,School sin nombre,school,-12.023526,-77.093039,070101,local_techado
+way_446219717,School sin nombre,school,-12.016521,-77.094754,070101,local_techado
+way_446219727,Niño Jesús de Praga,school,-12.017045,-77.095723,070101,local_techado
+way_446405014,Institución Educativa 5075 Inca Garcilaso de la Vega,school,-12.034052,-77.098355,070101,local_techado
+way_446419118,Institución Educativa No. 5010,school,-12.046369,-77.102995,070101,local_techado
+way_446419122,Institución Educativa 5031 César Vallejo,school,-12.04298,-77.102663,070101,local_techado
+way_446567344,Institución Educativa 5040 Pedro Ruiz,school,-12.050064,-77.103922,070101,local_techado
+way_446569690,Institución Educativa 5032 Enrique Del Horme,school,-12.051925,-77.10138,070101,local_techado
+way_446588098,Institución Educativa 5078 José A. Quiñones Gonzáles,school,-12.05281,-77.122357,070101,local_techado
+way_446592425,Institución Educativa 5039 Divina Pastora,school,-12.05005,-77.131174,070101,local_techado
+way_446597612,Institución Educativa 5019 - Augusto Cazorla,school,-12.053039,-77.134213,070101,local_techado
+way_446600965,Institución Educativa No. 5024,school,-12.053797,-77.128971,070101,local_techado
+way_446600979,San Miguel Arcángel,school,-12.056132,-77.129595,070101,local_techado
+way_446601242,Institución Educativa 5023 Abelardo Gamarra,school,-12.056898,-77.126655,070101,local_techado
+way_458775067,Universidad Federico Villareal - Oquendo,university,-11.974099,-77.122866,070101,local_techado
+way_458775069,Colegio PNP Juan Linares Rojas,school,-11.972425,-77.122901,070101,local_techado
+way_459614768,Institución Educativa 4018 Abraham Valdelomar,school,-12.04293,-77.111468,070101,local_techado
+way_511783441,Sports Centre sin nombre,sports_centre,-12.042594,-77.119272,070101,recinto_deportivo
+way_511783444,Campo Deportivo,sports_centre,-12.043332,-77.120011,070101,recinto_deportivo
+way_521108996,Colegio Trilce Callao,school,-12.059319,-77.132965,070101,local_techado
+way_551291894,Institución Educativa San Miguel COPRODELI,school,-12.01975,-77.139067,070101,local_techado
+way_559118525,Institución Educativa 5033 - Las 200 Millas,school,-11.994353,-77.123531,070101,local_techado
+way_564134193,Institución Educativa 5097 San Juan Macias,school,-11.997354,-77.117714,070101,local_techado
+way_583331989,Sports Centre sin nombre,sports_centre,-12.020879,-77.138149,070101,recinto_deportivo
+way_591379329,I.E. N° 4010 Hermanos Rafael y Emilio Moises Gomez Paquiyauri,school,-11.976537,-77.12295,070101,local_techado
+way_591379330,Sports Centre sin nombre,sports_centre,-11.976596,-77.122189,070101,recinto_deportivo
+way_605113583,Colegio María Reina de Corazones,school,-11.98409,-77.120615,070101,local_techado
+way_605113601,Institución educativa inicial 137 Federico Villarreal,school,-11.978522,-77.119803,070101,local_techado
+way_605381895,Piscina Lunahuana,sports_centre,-11.974999,-77.116995,070101,recinto_deportivo
+way_605381897,I.E. San Agustín de Oquendo,school,-11.97691,-77.115977,070101,local_techado
+way_605947093,I.E. Santa Rosa,school,-11.98963,-77.117193,070101,local_techado
+way_605949403,Centro de Salud Acapulco,clinic,-12.022177,-77.136831,070101,apoyo_emergencia
+way_780599261,Centro de Salud Juan Pablo II,clinic,-12.026444,-77.129128,070101,apoyo_emergencia
+way_835382041,Centro de Salud Faucett,clinic,-11.996203,-77.120952,070101,apoyo_emergencia
+way_835383106,Institución Educativa 5036 Rafael Belaunde Diez Canseco,school,-12.03765,-77.09661,070101,local_techado
+way_836253331,Centro de Salud Nestor Gambetta,clinic,-12.042339,-77.120317,070101,apoyo_emergencia
+way_837967066,Institución Educativa 5139 Las Colinas,school,-12.003426,-77.101481,070101,local_techado
+way_838366613,Institución Educativa 5074 Alcides Spelucín Vega,school,-12.009218,-77.096407,070101,local_techado
+way_838366614,Centro de Salud Sesquicentenario,clinic,-12.009576,-77.096557,070101,apoyo_emergencia
+way_955907756,Centro de Salud Marquez,clinic,-11.942682,-77.134035,070101,apoyo_emergencia
+way_955955288,Cetpro Márquez,college,-11.940054,-77.131987,070101,local_techado
+way_1064411507,Fire Station sin nombre,fire_station,-12.018876,-77.121774,070101,apoyo_emergencia
+way_1106708064,Institucion Educativa Privada Friederich Gauss,school,-12.010484,-77.095852,070101,local_techado
+way_1291266212,Institución educativa inicial Gabriela Mistral,school,-12.014156,-77.092228,070101,local_techado
+way_1291266213,Programa de Intervención Temprana en Educación Especial,school,-12.014314,-77.092468,070101,local_techado
+way_1322950877,"Cruz Saco , San Juan",school,-11.983417,-77.114025,070101,local_techado
+way_1322950878,COLEGIO DISCOVERY WORLD SCHOOL,school,-11.983223,-77.114734,070101,local_techado
+way_1351035650,Centro de Salud Santa Rosa,clinic,-12.045735,-77.111036,070101,apoyo_emergencia
+way_1411266481,Complejo Deportivo Dos de Mayo,sports_centre,-12.066614,-77.148465,070101,recinto_deportivo
+node_4346612129,Lemon's Gym,sports_centre,-12.059782,-77.133669,070102,recinto_deportivo
+node_4367027490,Colegio Parroquial San José / Primaria,school,-12.061711,-77.129746,070102,local_techado
+node_4438246491,Nuestra Señora de las Mercedes,college,-12.058416,-77.102344,070102,local_techado
+node_5560309808,Institución Educativa 5017 Virgen Del Carmem,school,-12.062,-77.1318,070102,local_techado
+node_5560314997,Institución Educativa 5022 Francisco Izquierdo Rios,school,-12.0606,-77.1302,070102,local_techado
+node_6455054096,IEP san judas tadeo,school,-12.056745,-77.112218,070102,local_techado
+node_14183002401,UNAC,university,-12.061389,-77.117634,070102,local_techado
+way_31274197,Villa Deportiva del Callao,sports_centre,-12.060883,-77.120007,070102,recinto_deportivo
+way_31274209,Estadio Miguel Grau,stadium,-12.059799,-77.119936,070102,recinto_deportivo
+way_49520856,Estadio Telmo Carbajo,stadium,-12.063894,-77.130698,070102,recinto_deportivo
+way_220562243,Universidad Nacional del Callao,university,-12.061397,-77.117653,070102,local_techado
+way_294423904,Institución Educativa Callao,school,-12.063025,-77.118834,070102,local_techado
+way_295027451,Panamericana,school,-12.062942,-77.129988,070102,local_techado
+way_298244428,Colegio San Antonio Marianista,school,-12.060354,-77.124574,070102,local_techado
+way_318320227,Compañía de Bomberos Callao Nº 15,fire_station,-12.060974,-77.130965,070102,apoyo_emergencia
+way_318320460,Compañía de Bomberos Italia Nº 5,fire_station,-12.059326,-77.117216,070102,apoyo_emergencia
+way_318320760,Compañía de Bomberos Antonio Alarco Espinoza Nº 60,fire_station,-12.059984,-77.092671,070102,apoyo_emergencia
+way_326161493,Complejo Deportivo Gualberto Izárraga,sports_centre,-12.05995,-77.110098,070102,recinto_deportivo
+way_380863870,School sin nombre,school,-12.063852,-77.119536,070102,local_techado
+way_380883897,Instituto de Educación Superior Tecnológico Simón Bolivar,college,-12.058568,-77.108749,070102,local_techado
+way_384695845,Sports Centre sin nombre,sports_centre,-12.058798,-77.118781,070102,recinto_deportivo
+way_398847838,Evolution,sports_centre,-12.055336,-77.103521,070102,recinto_deportivo
+way_398849053,Clínica Internacional,clinic,-12.055399,-77.102053,070102,apoyo_emergencia
+way_402966910,Sociedad de Tiro Almirante Miguel Grau,sports_centre,-12.060409,-77.126905,070102,recinto_deportivo
+way_421930268,Innova Schools,school,-12.059745,-77.129737,070102,local_techado
+way_421930269,Colegio América,school,-12.061316,-77.129165,070102,local_techado
+way_428111371,Hospital de Rehabilitación,hospital,-12.063179,-77.133113,070102,apoyo_emergencia
+way_433817288,Hospital Centro Médico Naval,hospital,-12.058758,-77.089862,070102,apoyo_emergencia
+way_434960097,I.E.P. Coronel César Diez Canseco,school,-12.06352,-77.128323,070102,local_techado
+way_435878171,Clinica Bellavista,clinic,-12.057756,-77.096592,070102,apoyo_emergencia
+way_436280190,Colegio Mariscal Santa Cruz,school,-12.054912,-77.095237,070102,local_techado
+way_436280192,School sin nombre,school,-12.054419,-77.095327,070102,local_techado
+way_436290231,Clínica Piel de la Astete,clinic,-12.06181,-77.123727,070102,apoyo_emergencia
+way_436290233,Gamma Medica,clinic,-12.062082,-77.12326,070102,apoyo_emergencia
+way_436290236,Policlinico San Juan,clinic,-12.062436,-77.122897,070102,apoyo_emergencia
+way_436295773,Policlínico Nuestra Señora de la Reconciliación,clinic,-12.062618,-77.122576,070102,apoyo_emergencia
+way_436301267,Servicios Médicos Señor de Huanca,clinic,-12.062002,-77.124293,070102,apoyo_emergencia
+way_436301616,Saco Oliveros,college,-12.059563,-77.125554,070102,local_techado
+way_436303159,Centro Especializado de Rehabilitacion Profesional,clinic,-12.063484,-77.122528,070102,apoyo_emergencia
+way_436306200,I.E.P. Jesus es mi Luz,school,-12.056608,-77.111362,070102,local_techado
+way_436306201,Megalos Gym,sports_centre,-12.056526,-77.111007,070102,recinto_deportivo
+way_436309499,Cibertec,college,-12.055309,-77.104697,070102,local_techado
+way_436312074,CEI Luceritos de Santa Cruz,school,-12.055135,-77.095664,070102,local_techado
+way_436419281,Ortopedia Union,clinic,-12.062674,-77.133674,070102,apoyo_emergencia
+way_436419283,Ortopedia El Milagro,clinic,-12.062645,-77.133678,070102,apoyo_emergencia
+way_436424140,Ortopedia Huamancusi,clinic,-12.062576,-77.1337,070102,apoyo_emergencia
+way_436424141,Ortopedia del Niño y el Adulto,clinic,-12.06243,-77.133738,070102,apoyo_emergencia
+way_436736892,Centro de Salud Municipal Bellavista,hospital,-12.058844,-77.10479,070102,apoyo_emergencia
+way_436736893,Centro Medico Niño Jesus,clinic,-12.058567,-77.104929,070102,apoyo_emergencia
+way_436795839,Colegio San Antonio IHM,college,-12.059865,-77.130381,070102,local_techado
+way_436795846,Oficinas Administrativas de la Universidad Nacional del Callao,university,-12.059899,-77.13346,070102,local_techado
+way_446547674,Institución Educativa 5050 San Pedro,school,-12.06037,-77.106831,070102,local_techado
+way_446547694,Marcos Calderón,sports_centre,-12.0596,-77.099931,070102,recinto_deportivo
+way_446549659,Centro de Salud Perú-Korea Bellavista,hospital,-12.061813,-77.106855,070102,apoyo_emergencia
+way_446550311,School sin nombre,school,-12.062869,-77.115053,070102,local_techado
+way_446564813,Institución Educativa 5011 Dario Arrus Cuestas,school,-12.06263,-77.113126,070102,local_techado
+way_446565659,Policlinico Bellavista,clinic,-12.059924,-77.109031,070102,apoyo_emergencia
+way_446570568,Sports Centre sin nombre,sports_centre,-12.05826,-77.090586,070102,recinto_deportivo
+way_446570579,I. E. Dora Mayer,school,-12.057306,-77.093312,070102,local_techado
+way_557965454,School sin nombre,school,-12.059004,-77.113199,070102,local_techado
+way_777346011,Hospital Nacional Alberto Sabogal Sologuren,hospital,-12.064273,-77.121864,070102,apoyo_emergencia
+way_777346012,Hospital Nacional Daniel Alcides Carrión,hospital,-12.063268,-77.124118,070102,apoyo_emergencia
+way_1159825029,Polideportivo del Callao,sports_centre,-12.062835,-77.120937,070102,recinto_deportivo
+way_1393200357,Complejo Deportivo La Misilera,sports_centre,-12.064536,-77.125129,070102,recinto_deportivo
+relation_6252388,Ciudad Universitaria de la Universidad Nacional Mayor de San Marcos,university,-12.056448,-77.083835,070102,local_techado
+node_3840334369,Institución Educativa No. 5041,school,-12.043213,-77.095858,070103,local_techado
+node_4250435695,Mat Gym,sports_centre,-12.039262,-77.0885,070103,recinto_deportivo
+node_4357781634,Clinica Piel,clinic,-12.040108,-77.098529,070103,apoyo_emergencia
+node_4360397695,Sor Monique,clinic,-12.042828,-77.098384,070103,apoyo_emergencia
+node_4475620631,Local Comunal San Rafael,community_centre,-12.041584,-77.090179,070103,local_techado
+node_4508813837,Christian Barnard,school,-12.039822,-77.089349,070103,local_techado
+node_4616359937,Asociación de Pobladores Chacrapuente,community_centre,-12.039775,-77.086571,070103,local_techado
+node_4721415814,C.E.B.E. Virgen del Carmen,school,-12.038843,-77.0909,070103,local_techado
+node_4724765220,El nuevo mundo,school,-12.039997,-77.092532,070103,local_techado
+node_4746052714,BG,school,-12.0404,-77.092787,070103,local_techado
+node_12138528373,Institución educativa privada Ricardo Palma,school,-12.041676,-77.083881,070103,local_techado
+way_49239524,Complejo Héctor Chumpitaz,sports_centre,-12.036835,-77.084022,070103,recinto_deportivo
+way_49393601,Raul Porras Barrenechea,school,-12.043636,-77.096774,070103,local_techado
+way_75980595,Local Comunal Villa Señor de los Milagros,community_centre,-12.041812,-77.085747,070103,local_techado
+way_75980613,Institución Educativa 4015 Augusto Salazar Bondy,school,-12.042168,-77.087086,070103,local_techado
+way_75980639,Institución Educativa 5043 San Martín de Porres,school,-12.044544,-77.09686,070103,local_techado
+way_133436884,Hospital San José del Callao,hospital,-12.042609,-77.098662,070103,apoyo_emergencia
+way_133436885,Villa Señor de los Milagros,sports_centre,-12.041749,-77.086274,070103,recinto_deportivo
+way_180525718,Asociación de Pobladores de Carmen de la Legua,community_centre,-12.039682,-77.090285,070103,local_techado
+way_381167856,Institución Educativa 5030 Tnte. Crnel. Leopoldo Perez Salmon,school,-12.039986,-77.097237,070103,local_techado
+way_381167857,Colegio B. Group,school,-12.041295,-77.096744,070103,local_techado
+way_381167858,Colegio B.Group-Sede Ii,school,-12.04163,-77.09661,070103,local_techado
+way_381167859,Colegio Barbara D'Achille,school,-12.040109,-77.095545,070103,local_techado
+way_381167860,Colegio Martin Lutero,school,-12.040244,-77.096229,070103,local_techado
+way_381167861,Colegio Regina Pacis,school,-12.04061,-77.094387,070103,local_techado
+way_440417250,N 15 Carmen de la Legua,fire_station,-12.036903,-77.084514,070103,apoyo_emergencia
+way_466429344,Institución Educativa Inicial Regina Pacis,school,-12.041003,-77.091767,070103,local_techado
+way_466429345,Institución Educativa No. 5035,school,-12.041417,-77.090549,070103,local_techado
+way_478970579,Institución Educativa 5044 - Bandera de la Paz,school,-12.038818,-77.091041,070103,local_techado
+way_478970580,Colegio Santa Ángela Merici,school,-12.03874,-77.09056,070103,local_techado
+way_971527104,Bombonera Carmelina Walter Oyarce,sports_centre,-12.041171,-77.088253,070103,recinto_deportivo
+node_1452866618,Institución Educativa 5027 Arturo Timoran De La H.,school,-12.072966,-77.120201,070104,local_techado
+node_1847694518,Complejo Deportivo Asprournaga,sports_centre,-12.068595,-77.104977,070104,recinto_deportivo
+node_1847694566,Polideportivo La Perla,sports_centre,-12.071557,-77.11501,070104,recinto_deportivo
+node_3358845693,Centro de Asistencia CAP III Metropolitano,hospital,-12.068634,-77.130419,070104,apoyo_emergencia
+node_4158596189,Institución Educativa 5028 Santa Rita De Casia,school,-12.068081,-77.132761,070104,local_techado
+node_4337685401,El Huron Azul,clinic,-12.070937,-77.110083,070104,apoyo_emergencia
+node_4341807070,Ginecologia,clinic,-12.070227,-77.122093,070104,apoyo_emergencia
+node_4367027790,Grupo Scout La Perla 172,school,-12.068786,-77.117358,070104,local_techado
+node_4367030789,Colegio Parroquial San José / Secundaria,school,-12.069053,-77.116946,070104,local_techado
+node_5560325046,Institución Educativa San Agustin,school,-12.073731,-77.10765,070104,local_techado
+node_12479842921,Talleres Para personas con discapacidad,community_centre,-12.068325,-77.124722,070104,local_techado
+way_318320644,Compañía de Bomberos Garibaldi Nº 7,fire_station,-12.068379,-77.11315,070104,apoyo_emergencia
+way_369934811,Colegio Médico del Callao,college,-12.068676,-77.112339,070104,local_techado
+way_414738463,Colegio José Olaya Balandra,school,-12.070162,-77.127076,070104,local_techado
+way_414738468,Santa María de Guadalupe,school,-12.07189,-77.126309,070104,local_techado
+way_414738473,Institución Educativa 4005 Almte. Miguel Grau Seminario,school,-12.072442,-77.125198,070104,local_techado
+way_435853781,Red EsSalud,clinic,-12.067025,-77.117689,070104,apoyo_emergencia
+way_436272551,C.E.P. John F. Kennedy,college,-12.068449,-77.123586,070104,local_techado
+way_436304912,Podologia,clinic,-12.066928,-77.120282,070104,apoyo_emergencia
+way_436308486,CEP Concordia Universal,school,-12.069076,-77.121661,070104,local_techado
+way_436308488,Concordia Universal,school,-12.069967,-77.121987,070104,local_techado
+way_436308490,CETPRO Santa Rosa,college,-12.071462,-77.123058,070104,local_techado
+way_446602948,Liceo Naval Capitan de Navio Luis German Astete,school,-12.066287,-77.106483,070104,local_techado
+way_446693264,School sin nombre,school,-12.073717,-77.118135,070104,local_techado
+way_617092884,Los Ángeles de San José,school,-12.069975,-77.124379,070104,local_techado
+way_617092888,Colegio Almirante Grau,school,-12.067347,-77.125024,070104,local_techado
+way_849075541,Complejo Deportivo Atilio Battifora,sports_centre,-12.068493,-77.122647,070104,recinto_deportivo
+way_849075862,Complejo Deportivo La Perla,sports_centre,-12.067964,-77.126194,070104,recinto_deportivo
+way_973339176,Complejo Deportivo Campolo Alcalde,sports_centre,-12.065048,-77.107747,070104,recinto_deportivo
+way_1099390491,Institución Educativa 4004 San Martin De Porres,school,-12.06831,-77.126453,070104,local_techado
+way_1117002820,Sports Centre sin nombre,sports_centre,-12.072952,-77.121879,070104,recinto_deportivo
