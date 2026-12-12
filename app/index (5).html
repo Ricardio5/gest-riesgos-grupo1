@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riesgo por inundaciones y movimientos en masa</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; }
+  h1 { font-size: 2.4rem; margin: 0 0 18px; }
+  .pestanas { display: flex; flex-wrap: wrap; border-bottom: 8px solid #173a75; margin-bottom: 24px; }
+  .pestana { border: 0; background: none; padding: 16px 24px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .pestana.activa { background: #3b6db3; color: #fff; }
+  .subtitulo { font-size: 1.5rem; margin: 0 0 12px; }
+  [hidden] { display: none !important; }
+
+  .layout { display: grid; grid-template-columns: 1fr 520px; gap: 32px; align-items: start; }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+
+  /* Filtros */
+  .filtros { padding: 8px 0; }
+  .selectores { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .selectores .pin { font-size: 1.6rem; }
+  .selectores select { font-size: 1rem; padding: 8px; text-transform: uppercase; min-width: 150px; }
+  .selectores select:disabled { opacity: .5; }
+
+  /* Resultado bajo los filtros */
+  #resultado { margin-top: 24px; line-height: 1.5; }
+  #resultado h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  #resultado table { border-collapse: collapse; margin-top: 8px; }
+  #resultado td, #resultado th { border: 1px solid #aaa; padding: 4px 10px; text-align: left; }
+  .aviso { color: #a00; }
+  .mensaje { margin: 6px 0 14px; }
+  .nivel { font-size: 1.9rem; font-weight: 800; }
+  .cuidado { font-size: 1.4rem; font-weight: 700; color: #000; }
+  #resultado .nota { font-size: .85rem; color: #555; margin: 0 0 12px; }
+
+
+  /* Resumen estadístico */
+  #resumen { margin-top: 28px; }
+  #resumen h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  #resumen p { margin: 0 0 14px; line-height: 1.5; }
+  .graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 24px; }
+  .grafico { display: flex; align-items: center; gap: 14px; }
+  .grafico svg { width: 96px; height: 96px; flex: none; }
+  .grafico .pct { font-size: 1.6rem; font-weight: 800; color: #173a75; line-height: 1.1; }
+  .grafico .tipo { font-weight: 700; text-transform: uppercase; font-size: .85rem; }
+  #resumen .nota { margin-top: 16px; }
+  .grafico .num { font-size: .85rem; color: #555; }
+
+  /* Mapa */
+  #mapa { height: 620px; background: #fff; }
+  .nota { font-size: .8rem; color: #555; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<h1>Ante El Niño, El Perú Responde</h1>
+
+<nav class="pestanas" role="tablist">
+  <button class="pestana activa" role="tab" data-tab="inundacion">Nivel de riesgo por inundaciones</button>
+  <button class="pestana" role="tab" data-tab="movimiento_masa">Nivel de riesgo por movimientos de masa</button>
+  <button class="pestana" role="tab" data-tab="refugio">Puntos de refugio</button>
+</nav>
+
+<div id="vista-riesgo">
+<h2 class="subtitulo">Consulta tu zona</h2>
+
+<div class="layout">
+  <section>
+    <div class="filtros">
+      <div class="selectores">
+        <span class="pin">&#128205;</span>
+        <select id="sel-dep"><option value="">Departamento</option></select>
+        <select id="sel-prov" disabled><option value="">Provincia</option></select>
+        <select id="sel-dist" disabled><option value="">Distrito</option></select>
+      </div>
+
+      <div id="resultado"><p>Cargando datos…</p></div>
+      <div id="resumen"></div>
+    </div>
+  </section>
+
+  <section>
+    <div id="mapa"></div>
+    <div class="nota" id="nota-mapa"></div>
+  </section>
+</div>
+
+</div>
+
+<div id="vista-refugio" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+/* ---------- Rutas (se sirve desde la raíz del repositorio) ---------- */
+const CARGA = "../etl/load/";
+const GEO   = "datos/";
+
+/* ---------- Utilidades ---------- */
+function parseCSV(texto) {
+  texto = texto.replace(/^﻿/, "");
+  const filas = []; let fila = [], campo = "", comillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (comillas) {
+      if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+      else if (c === '"') comillas = false;
+      else campo += c;
+    } else if (c === '"') comillas = true;
+    else if (c === ",") { fila.push(campo); campo = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && texto[i + 1] === "\n") i++;
+      fila.push(campo); campo = "";
+      if (fila.length > 1 || fila[0] !== "") filas.push(fila);
+      fila = [];
+    } else campo += c;
+  }
+  if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
+  const cab = filas.shift();
+  return filas.map(f => Object.fromEntries(cab.map((k, i) => [k, f[i] ?? ""])));
+}
+async function csv(nombre)  { const r = await fetch(CARGA + nombre); if (!r.ok) throw new Error(nombre); return parseCSV(await r.text()); }
+async function json(nombre) { const r = await fetch(GEO + nombre);   if (!r.ok) throw new Error(nombre); return r.json(); }
+const $ = id => document.getElementById(id);
+const ORDEN = ["Muy Alto", "Alto", "Medio", "Bajo", "Muy Bajo", "Sin dato"];
+
+/* ---------- Estado ---------- */
+let dim = [], riesgo = {}, puntos = [], resumen = {}, geoDep, geoDist;
+let capa = null;
+const mapa = L.map("mapa", { zoomControl: true, attributionControl: false, zoomSnap: 0.25 });
+
+const ESTILO_BASE = { color: "#fff", weight: 1, fillColor: "#8ab8ff", fillOpacity: 1 };
+const ESTILO_SEL  = { color: "#000", weight: 2, fillColor: "#3388ff", fillOpacity: 1 };
+const ESTILO_DEP  = { color: "#fff", weight: 1.5, fillColor: "#495c78", fillOpacity: 1 };
+
+let tipoPeligro = "inundacion";
+const peligro = () => tipoPeligro;
+const nombrePeligro = p => p === "inundacion" ? "inundaciones" : "movimientos en masa";
+const sel = () => ({ dep: $("sel-dep").value, prov: $("sel-prov").value, dist: $("sel-dist").value });
+
+/* ---------- Filtros ---------- */
+function llenar(select, valores, texto, valorDe = v => v, etiquetaDe = v => v) {
+  select.innerHTML = `<option value="">${texto}</option>` +
+    valores.map(v => `<option value="${valorDe(v)}">${etiquetaDe(v)}</option>`).join("");
+}
+const unicos = a => [...new Set(a)].sort((x, y) => x.localeCompare(y, "es"));
+
+function cambioDep() {
+  const { dep } = sel();
+  llenar($("sel-prov"), unicos(dim.filter(d => d.departamento === dep).map(d => d.provincia)), "Provincia");
+  $("sel-prov").disabled = !dep;
+  cambioProv(false);
+}
+function cambioProv(actualizar = true) {
+  const { dep, prov } = sel();
+  const ds = dim.filter(d => d.departamento === dep && d.provincia === prov)
+                .sort((a, b) => a.distrito.localeCompare(b.distrito, "es"));
+  llenar($("sel-dist"), ds, "Distrito", d => d.ubigeo, d => d.distrito);
+  $("sel-dist").disabled = !prov;
+  if (actualizar) refrescar();
+}
+
+/* ---------- Resultado ---------- */
+function tablaNiveles(ubigeos, p) {
+  const col = p === "inundacion" ? "nriesg_inu" : "nriesg_mm";
+  const cuenta = {};
+  ubigeos.forEach(u => { const n = riesgo[p][u]?.[col] || "Sin dato"; cuenta[n] = (cuenta[n] || 0) + 1; });
+  const filas = ORDEN.filter(n => cuenta[n]).map(n => `<tr><td>${n}</td><td>${cuenta[n]}</td></tr>`).join("");
+  return `<table><tr><th>Nivel de riesgo</th><th>N.º de distritos</th></tr>${filas}</table>`;
+}
+const COLORES = { "Muy Alto": "#FF1C1C", "Alto": "#FFAC1C", "Medio": "#FFDD1C", "Bajo": "#4AC72E", "Muy Bajo": "#4AC72E" };
+
+function listaTipos(tipos, p) {
+  const t = tipos.length ? tipos.map(x => x.toLowerCase()) : [p === "inundacion" ? "inundación" : "movimiento en masa"];
+  return t.length > 1 ? t.slice(0, -1).join(", ") + " y " + t[t.length - 1] : t[0];
+}
+function mensajeRiesgo(nivel, tipos, p) {
+  if (!COLORES[nivel])
+    return `<div class="mensaje"><div class="nivel" style="color:#888">RIESGO SIN DATO</div></div>`;
+  const cuidado = ["Medio", "Alto", "Muy Alto"].includes(nivel)
+    ? `<div class="cuidado">¡Cuidado! Posible ${listaTipos(tipos, p)}</div>` : "";
+  return `<div class="mensaje"><div class="nivel" style="color:${COLORES[nivel]}">RIESGO ${nivel.toUpperCase()}</div>${cuidado}</div>`;
+}
+const tiposDe = pts => unicos(pts.flatMap(x => x.tipo_peligro.split(",").map(t => t.trim()).filter(Boolean)));
+
+function mostrarResultado() {
+  const { dep, prov, dist } = sel(), p = peligro(), caja = $("resultado");
+  const col = p === "inundacion" ? "nriesg_inu" : "nriesg_mm";
+  if (!dep) {
+    caja.innerHTML = `<p>Elige un departamento (o haz clic en el mapa) para ver el riesgo por ${nombrePeligro(p)}.</p>`;
+    return;
+  }
+  if (dist) {
+    const d = dim.find(x => x.ubigeo === dist);
+    const nivel = riesgo[p][dist]?.[col] || "Sin dato";
+    const pc = puntos.filter(x => x.ubigeo === dist && x.tipo_escenario === p);
+    const extra = pc.length ? `<p>Puntos críticos registrados: <b>${pc.length}</b></p>` : "";
+    const sinGeo = !geoDist.features.some(f => f.properties.IDDIST === dist)
+      ? `<p class="aviso">Este distrito es reciente y aún no tiene límite en el mapa.</p>` : "";
+    caja.innerHTML = `<h2>${d.distrito} (${d.provincia}, ${d.departamento})</h2>
+      ${mensajeRiesgo(nivel, tiposDe(pc), p)}${extra}${sinGeo}`;
+    return;
+  }
+  const ubigeos = dim.filter(d => d.departamento === dep && (!prov || d.provincia === prov)).map(d => d.ubigeo);
+  const niveles = ubigeos.map(u => riesgo[p][u]?.[col] || "Sin dato");
+  const nivelMax = ORDEN.find(n => niveles.includes(n)) || "Sin dato";
+  const set = new Set(ubigeos);
+  const pts = puntos.filter(x => set.has(x.ubigeo) && x.tipo_escenario === p);
+  const ptsNivel = pts.filter(x => x.nivel_riesgo === nivelMax);
+  caja.innerHTML = `<h2>${prov ? prov + ", " : ""}${dep}</h2>
+    ${mensajeRiesgo(nivelMax, tiposDe(ptsNivel.length ? ptsNivel : pts), p)}
+    <p class="nota">Nivel más alto entre sus distritos.</p>`;
+}
+
+/* ---------- Resumen estadístico ---------- */
+const METRICAS = [
+  ["Distritos", "distritos", "pct_distritos"],
+  ["Población", "poblacion", "pct_poblacion"],
+  ["Viviendas", "viviendas", "pct_viviendas"],
+  ["Establecimientos de salud", "establec_salud", "pct_establec_salud"],
+  ["Instituciones educativas", "instit_educativas", "pct_instit_educativas"]
+];
+const fmt = (n, dec = 0) => Number(n).toLocaleString("es-PE", { maximumFractionDigits: dec });
+function donut(pct) {
+  const r = 40, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct)) / 100 * c;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${fmt(pct, 2)} %">
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#e3e3e3" stroke-width="16"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#173a75" stroke-width="16"
+      stroke-dasharray="${v} ${c - v}" transform="rotate(-90 50 50)"/></svg>`;
+}
+function mostrarResumen() {
+  const { dep } = sel(), p = peligro(), caja = $("resumen");
+  if (!dep) { caja.innerHTML = ""; return; }
+  const t = resumen[p], pct = t.pct[dep], res = t.res[dep], tot = t.tot[dep];
+  const tarjetas = METRICAS.map(([nombre, col, colPct]) => {
+    const porc = pct ? Number(pct[colPct]) : 0;
+    const n = res ? Number(res[col]) : 0;
+    return `<div class="grafico">${donut(porc)}<div>
+      <div class="pct">${fmt(porc, 2)} %</div>
+      <div class="tipo">${nombre}</div>
+      <div class="num">${fmt(n)} de ${fmt(tot[col])}</div></div></div>`;
+  }).join("");
+  caja.innerHTML = `<h2>${dep} | RESUMEN ESTADÍSTICO</h2>
+    <p>A continuación se presenta el porcentaje de distritos, población, vivienda, establecimientos de salud e instituciones educativas que presentan mayor vulnerabilidad.</p>
+    <div class="graficos">${tarjetas}</div>
+    <p class="nota">Nivel de riesgo Muy Alto por ${nombrePeligro(p)}.</p>`;
+}
+
+/* ---------- Mapa ---------- */
+/* Base: todo el Perú por departamentos (siempre visible).
+   Encima: el territorio elegido (departamento, provincia o distrito), resaltado. */
+let capaBase = null, marca = null;
+function dibujarBase() {
+  capaBase = L.geoJSON(geoDep, {
+    style: () => ESTILO_DEP,
+    onEachFeature: (f, l) => {
+      l.bindTooltip(f.properties.NOMBDEP, { sticky: true });
+      l.on("click", () => { $("sel-dep").value = f.properties.NOMBDEP; cambioDep(); refrescar(); });
+    }
+  }).addTo(mapa);
+  mapa.fitBounds(capaBase.getBounds(), { padding: [10, 10] });
+}
+function refrescarMapa() {
+  if (!capaBase) dibujarBase();
+  if (capa) { mapa.removeLayer(capa); capa = null; }
+  if (marca) { mapa.removeLayer(marca); marca = null; }
+  const { dep, prov, dist } = sel();
+  if (!dep) {
+    mapa.fitBounds(capaBase.getBounds(), { padding: [10, 10] });
+    $("nota-mapa").textContent = "";
+    return;
+  }
+  const permitidos = new Set(dim.filter(d => d.departamento === dep && (!prov || d.provincia === prov)).map(d => d.ubigeo));
+  const nombres = Object.fromEntries(dim.map(d => [d.ubigeo, d]));
+  const feats = geoDist.features.filter(f => permitidos.has(f.properties.IDDIST));
+  capa = L.geoJSON({ type: "FeatureCollection", features: feats }, {
+    style: f => f.properties.IDDIST === dist ? ESTILO_SEL : ESTILO_BASE,
+    onEachFeature: (f, l) => {
+      const d = nombres[f.properties.IDDIST];
+      l.bindTooltip(d ? d.distrito : f.properties.NOMBDIST, { sticky: true });
+      l.on("click", () => {
+        if (!d) return;
+        $("sel-prov").value = d.provincia; cambioProv(false);
+        $("sel-dist").value = d.ubigeo; refrescar();
+      });
+    }
+  }).addTo(mapa);
+  /* El mapa completo del Perú se mantiene a la vista; se marca la zona elegida con un punto. */
+  const foco = dist ? capa.getLayers().find(l => l.feature.properties.IDDIST === dist) : capa;
+  if (foco) {
+    marca = L.circleMarker(foco.getBounds().getCenter(), { radius: 7, color: "#000", weight: 2, fillColor: "#ffd400", fillOpacity: 1, interactive: false }).addTo(mapa);
+  }
+  const faltan = permitidos.size - feats.length;
+  $("nota-mapa").textContent = faltan > 0 ? `${faltan} distrito(s) recientes sin límite en el mapa.` : "";
+}
+function refrescar() { mostrarResultado(); mostrarResumen(); refrescarMapa(); }
+
+/* ---------- Inicio ---------- */
+async function iniciar() {
+  try {
+    const [d, ri, rm, pc, gd, gdist, ...res] = await Promise.all([
+      csv("dim_ubigeo.csv"), csv("riesgo_inundacion.csv"), csv("riesgo_movimiento_masa.csv"),
+      csv("puntos_criticos.csv"), json("peru_departamental_simple.geojson"), json("peru_distrital_simple.geojson"),
+      ...["inundacion", "movimiento_masa"].flatMap(h => [
+        csv(`porcentaje_departamento_${h}.csv`), csv(`resumen_${h}.csv`), csv(`totales_departamento_${h}.csv`)])
+    ]);
+    const porDep = filas => Object.fromEntries(filas.map(r => [r.departamento, r]));
+    resumen = {
+      inundacion: { pct: porDep(res[0]), res: porDep(res[1]), tot: porDep(res[2]) },
+      movimiento_masa: { pct: porDep(res[3]), res: porDep(res[4]), tot: porDep(res[5]) }
+    };
+    dim = d; puntos = pc; geoDep = gd; geoDist = gdist;
+    riesgo = {
+      inundacion: Object.fromEntries(ri.map(r => [r.ubigeo, r])),
+      movimiento_masa: Object.fromEntries(rm.map(r => [r.ubigeo, r]))
+    };
+  } catch (e) {
+    $("resultado").innerHTML = `<p class="aviso">No se pudieron cargar los datos (${e.message}).<br>
+      Abre la página con un servidor local desde la raíz del repositorio:<br>
+      <code>python3 -m http.server 8000</code> y entra a <code>http://localhost:8000/app/</code></p>`;
+    return;
+  }
+  llenar($("sel-dep"), unicos(dim.map(x => x.departamento)), "Departamento");
+
+  $("sel-dep").addEventListener("change", () => { cambioDep(); refrescar(); });
+  $("sel-prov").addEventListener("change", () => cambioProv(true));
+  $("sel-dist").addEventListener("change", refrescar);
+  document.querySelectorAll(".pestana").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".pestana").forEach(x => x.classList.toggle("activa", x === b));
+    const tab = b.dataset.tab, esRefugio = tab === "refugio";
+    $("vista-riesgo").hidden = esRefugio;
+    $("vista-refugio").hidden = !esRefugio;
+    if (!esRefugio) { tipoPeligro = tab; mapa.invalidateSize(); refrescar(); }
+  }));
+  refrescar();
+}
+iniciar();
+</script>
+</body>
+</html>
