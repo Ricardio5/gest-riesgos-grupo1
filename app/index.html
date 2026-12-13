@@ -430,6 +430,10 @@ function refCambioProv(actualizar = true) {
   if (actualizar) refrescarRefugios();
 }
 
+const ESTILO_DEP  = { color: "#fff", weight: 1, fillColor: "#3b6db3", fillOpacity: 0.25 };
+const ESTILO_BASE = { color: "#fff", weight: 1, fillColor: "#4a7ec7", fillOpacity: 0.45 };
+const ESTILO_SEL  = { color: "#000", weight: 3, fillColor: "#173a75", fillOpacity: 0.7 };
+
 function asegurarMapaRefugio() {
   if (mapaRef || !geoDep) return;
   mapaRef = L.map("mapa-refugio", { zoomControl: true, attributionControl: false, zoomSnap: 0.25 });
@@ -494,10 +498,17 @@ function refrescarMapaRefugios(permitidos, puntosZona) {
     marcador.addTo(capaRefMarcas);
   });
 
-  if (validosCoord.length) {
+  if (validosCoord.length === 1) {
+    const p = validosCoord[0];
+    if (capaRefDist && capaRefDist.getLayers().length) {
+      mapaRef.fitBounds(capaRefDist.getBounds(), { padding: [20, 20], maxZoom: 13 });
+    } else {
+      mapaRef.setView([p.lat, p.lon], 13);
+    }
+  } else if (validosCoord.length > 1) {
     const bounds = L.latLngBounds(validosCoord.map(r => [r.lat, r.lon]));
-    mapaRef.fitBounds(bounds.pad(0.15));
-  } else if (capaRefDist.getLayers().length) {
+    mapaRef.fitBounds(bounds.pad(0.15), { maxZoom: 15 });
+  } else if (capaRefDist && capaRefDist.getLayers().length) {
     mapaRef.fitBounds(capaRefDist.getBounds(), { padding: [15, 15] });
   }
 
