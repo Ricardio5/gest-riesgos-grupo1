@@ -528,6 +528,10 @@ function refCambioProv(actualizar = true) {
   if (actualizar) refrescarRefugios();
 }
 
+const ESTILO_DEP  = { color: "#fff", weight: 1, fillColor: "#3b6db3", fillOpacity: 0.25 };
+const ESTILO_BASE = { color: "#fff", weight: 1, fillColor: "#4a7ec7", fillOpacity: 0.45 };
+const ESTILO_SEL  = { color: "#000", weight: 3, fillColor: "#173a75", fillOpacity: 0.7 };
+
 function asegurarMapaRefugio() {
   if (mapaRef || !geoDep) return;
   mapaRef = L.map("mapa-refugio", { zoomControl: true, attributionControl: false, zoomSnap: 0.25 });
@@ -592,16 +596,50 @@ function refrescarMapaRefugios(permitidos, puntosZona) {
     marcador.addTo(capaRefMarcas);
   });
 
-  if (validosCoord.length) {
+  if (validosCoord.length === 1) {
+    const p = validosCoord[0];
+    if (capaRefDist && capaRefDist.getLayers().length) {
+      mapaRef.fitBounds(capaRefDist.getBounds(), { padding: [20, 20], maxZoom: 13 });
+    } else {
+      mapaRef.setView([p.lat, p.lon], 13);
+    }
+  } else if (validosCoord.length > 1) {
     const bounds = L.latLngBounds(validosCoord.map(r => [r.lat, r.lon]));
-    mapaRef.fitBounds(bounds.pad(0.15));
-  } else if (capaRefDist.getLayers().length) {
+    mapaRef.fitBounds(bounds.pad(0.15), { maxZoom: 15 });
+  } else if (capaRefDist && capaRefDist.getLayers().length) {
     mapaRef.fitBounds(capaRefDist.getBounds(), { padding: [15, 15] });
   }
 
   $("ref-nota-mapa").textContent = validosCoord.length
     ? `${validosCoord.length} punto(s) de refugio con nombre ubicados en el mapa.`
     : "Sin puntos de refugio con nombre en esta zona.";
+}
+
+function puntoEnAnilloRef(lon, lat, anillo) {
+  let dentro = false;
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const xi = anillo[i][0], yi = anillo[i][1];
+    const xj = anillo[j][0], yj = anillo[j][1];
+    const cruza = ((yi > lat) !== (yj > lat)) &&
+      (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+    if (cruza) dentro = !dentro;
+  }
+  return dentro;
+}
+
+function puntoEnGeometriaRef(lon, lat, geom) {
+  if (!geom) return false;
+  if (geom.type === "Polygon") {
+    if (!geom.coordinates.length || !puntoEnAnilloRef(lon, lat, geom.coordinates[0])) return false;
+    return !geom.coordinates.slice(1).some(hueco => puntoEnAnilloRef(lon, lat, hueco));
+  }
+  if (geom.type === "MultiPolygon") {
+    return geom.coordinates.some(pol =>
+      pol.length && puntoEnAnilloRef(lon, lat, pol[0]) &&
+      !pol.slice(1).some(hueco => puntoEnAnilloRef(lon, lat, hueco))
+    );
+  }
+  return false;
 }
 
 function refrescarRefugios() {
@@ -627,7 +665,17 @@ function refrescarRefugios() {
     tituloZona = dep;
   }
 
-  const encontrados = refugiosData.filter(r => permitidos.has(String(r.ubigeo || "").trim().padStart(6, "0")));
+  const featsZona = geoDist ? geoDist.features.filter(f => permitidos.has(f.properties.IDDIST)) : [];
+
+  const encontrados = refugiosData.filter(r => {
+    const ub = String(r.ubigeo || "").trim().padStart(6, "0");
+    if (!permitidos.has(ub)) return false;
+    const lat = Number(r.latitud), lon = Number(r.longitud);
+    if (Number.isNaN(lat) || Number.isNaN(lon)) return false;
+    if (!featsZona.length) return true;
+    return featsZona.some(f => puntoEnGeometriaRef(lon, lat, f.geometry));
+  });
+
   refrescarMapaRefugios(permitidos, encontrados);
 
   if (!encontrados.length) {
