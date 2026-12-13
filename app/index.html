@@ -7,59 +7,61 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; }
-  h1 { font-size: 2.4rem; margin: 0 0 18px; }
-  .pestanas { display: flex; flex-wrap: wrap; border-bottom: 8px solid #173a75; margin-bottom: 24px; }
-  .pestana { border: 0; background: none; padding: 16px 24px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  html, body { height: 100%; }
+  body { margin: 0; padding: 12px 24px; font-family: system-ui, sans-serif; }
+  h1 { font-size: 1.9rem; margin: 0 0 8px; line-height: 1.15; }
+  .pestanas { display: flex; flex-wrap: wrap; border-bottom: 6px solid #173a75; margin-bottom: 10px; }
+  .pestana { border: 0; background: none; padding: 10px 20px; font-size: .95rem; cursor: pointer; font-family: inherit; }
   .pestana.activa { background: #3b6db3; color: #fff; }
-  .subtitulo { font-size: 1.5rem; margin: 0 0 12px; }
+  .subtitulo { font-size: 1.25rem; margin: 0 0 6px; }
   [hidden] { display: none !important; }
 
-  .layout { display: grid; grid-template-columns: 1fr 520px; gap: 32px; align-items: start; }
+  .layout { display: grid; grid-template-columns: 1fr minmax(320px, 42vw); gap: 28px; align-items: start; }
   @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
 
   /* Filtros */
-  .filtros { padding: 8px 0; }
-  .selectores { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .selectores .pin { font-size: 1.6rem; }
-  .selectores select { font-size: 1rem; padding: 8px; text-transform: uppercase; min-width: 150px; }
+  .filtros { padding: 0; }
+  .selectores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .selectores .pin { font-size: 1.4rem; }
+  .selectores select { font-size: .95rem; padding: 6px; text-transform: uppercase; min-width: 140px; }
   .selectores select:disabled { opacity: .5; }
 
   /* Resultado bajo los filtros */
-  #resultado { margin-top: 24px; line-height: 1.5; }
-  #resultado h2 { font-size: 1.1rem; margin: 0 0 8px; }
-  #resultado table { border-collapse: collapse; margin-top: 8px; }
-  #resultado td, #resultado th { border: 1px solid #aaa; padding: 4px 10px; text-align: left; }
+  #resultado { margin-top: 10px; line-height: 1.35; }
+  #resultado h2 { font-size: 1rem; margin: 0 0 4px; }
+  #resultado p { margin: 0 0 6px; }
   .aviso { color: #a00; }
-  .mensaje { margin: 6px 0 14px; }
-  .nivel { font-size: 1.9rem; font-weight: 800; }
-  .cuidado { font-size: 1.4rem; font-weight: 700; color: #000; }
-  #resultado .nota { font-size: .85rem; color: #555; margin: 0 0 12px; }
-
+  .mensaje { margin: 2px 0 6px; }
+  .nivel { font-size: 1.7rem; font-weight: 800; line-height: 1.15; }
+  .cuidado { font-size: 1.2rem; font-weight: 700; color: #000; }
+  #resultado .nota { font-size: .8rem; color: #555; margin: 0; }
 
   /* Resumen estadístico */
-  #resumen { margin-top: 28px; }
-  #resumen h2 { font-size: 1.15rem; margin: 0 0 6px; }
-  #resumen p { margin: 0 0 14px; line-height: 1.5; }
-  .graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 24px; }
-  .grafico { display: flex; align-items: center; gap: 14px; }
-  .grafico svg { width: 96px; height: 96px; flex: none; }
-  .grafico .pct { font-size: 1.6rem; font-weight: 800; color: #173a75; line-height: 1.1; }
-  .grafico .tipo { font-weight: 700; text-transform: uppercase; font-size: .85rem; }
-  #resumen .nota { margin-top: 16px; }
-  .grafico .num { font-size: .85rem; color: #555; }
+  #resumen { margin-top: 12px; }
+  #resumen h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  #resumen p { margin: 0 0 10px; line-height: 1.35; font-size: .92rem; }
+  .graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 20px; }
+  .grafico { display: flex; align-items: center; gap: 12px; }
+  .grafico svg { width: 76px; height: 76px; flex: none; }
+  .grafico .pct { font-size: 1.35rem; font-weight: 800; color: #173a75; line-height: 1.1; }
+  .grafico .tipo { font-weight: 700; text-transform: uppercase; font-size: .75rem; }
+  .grafico .num { font-size: .78rem; color: #555; }
 
-  /* Mapa */
-  #mapa { height: 620px; background: #fff; }
-  .nota { font-size: .8rem; color: #555; margin-top: 6px; }
-  /* Vista de refugios */
+/* Leyenda y mapa principal (actualizado desde main) */
+  .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: .85rem; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .leyenda i { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+
+  #mapa { height: calc(100vh - 215px); min-height: 360px; background: #fff; }
+  .nota { font-size: .75rem; color: #555; margin-top: 4px; min-height: 1em; }
+
+  /* Vista y mapa de refugios */
   .ref-filtros { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
   .ref-filtros select { font-size: 1rem; padding: 8px; text-transform: uppercase; min-width: 150px; }
   .ref-filtros select:disabled { opacity: .5; }
   #ref-resultado { margin-top: 24px; line-height: 1.5; }
   #ref-resultado table { border-collapse: collapse; margin-top: 10px; width: 100%; max-width: 820px; }
   #ref-resultado th, #ref-resultado td { border: 1px solid #aaa; padding: 6px 10px; text-align: left; }
-/* Mapa de refugios */
   #mapa-refugio { height: 620px; background: #fff; }
 </style>
 </head>
@@ -93,6 +95,13 @@
 
   <section>
     <div id="mapa"></div>
+    <div class="leyenda">
+      <span><i style="background:#FF1C1C"></i>Muy alto</span>
+      <span><i style="background:#FFAC1C"></i>Alto</span>
+      <span><i style="background:#FFDD1C"></i>Medio</span>
+      <span><i style="background:#4AC72E"></i>Bajo</span>
+      <span><i style="background:#bdbdbd"></i>Sin dato</span>
+    </div>
     <div class="nota" id="nota-mapa"></div>
   </section>
 </div>
@@ -162,9 +171,6 @@ let dim = [], riesgo = {}, puntos = [], resumen = {}, geoDep, geoDist;
 let capa = null;
 const mapa = L.map("mapa", { zoomControl: true, attributionControl: false, zoomSnap: 0.25 });
 
-const ESTILO_BASE = { color: "#fff", weight: 1, fillColor: "#8ab8ff", fillOpacity: 1 };
-const ESTILO_SEL  = { color: "#000", weight: 2, fillColor: "#3388ff", fillOpacity: 1 };
-const ESTILO_DEP  = { color: "#fff", weight: 1.5, fillColor: "#495c78", fillOpacity: 1 };
 
 let tipoPeligro = "inundacion";
 const peligro = () => tipoPeligro;
@@ -227,22 +233,20 @@ function mostrarResultado() {
     const d = dim.find(x => x.ubigeo === dist);
     const nivel = riesgo[p][dist]?.[col] || "Sin dato";
     const pc = puntos.filter(x => x.ubigeo === dist && x.tipo_escenario === p);
-    const extra = pc.length ? `<p>Puntos críticos registrados: <b>${pc.length}</b></p>` : "";
     const sinGeo = !geoDist.features.some(f => f.properties.IDDIST === dist)
       ? `<p class="aviso">Este distrito es reciente y aún no tiene límite en el mapa.</p>` : "";
     caja.innerHTML = `<h2>${d.distrito} (${d.provincia}, ${d.departamento})</h2>
-      ${mensajeRiesgo(nivel, tiposDe(pc), p)}${extra}${sinGeo}`;
+      ${mensajeRiesgo(nivel, tiposDe(pc), p)}${sinGeo}`;
     return;
   }
   const ubigeos = dim.filter(d => d.departamento === dep && (!prov || d.provincia === prov)).map(d => d.ubigeo);
-  const niveles = ubigeos.map(u => riesgo[p][u]?.[col] || "Sin dato");
-  const nivelMax = ORDEN.find(n => niveles.includes(n)) || "Sin dato";
+  const nivelMax = moda(ubigeos, p);   /* nivel más frecuente (moda) */
   const set = new Set(ubigeos);
   const pts = puntos.filter(x => set.has(x.ubigeo) && x.tipo_escenario === p);
   const ptsNivel = pts.filter(x => x.nivel_riesgo === nivelMax);
   caja.innerHTML = `<h2>${prov ? prov + ", " : ""}${dep}</h2>
     ${mensajeRiesgo(nivelMax, tiposDe(ptsNivel.length ? ptsNivel : pts), p)}
-    <p class="nota">Nivel más alto entre sus distritos.</p>`;
+    <p class="nota">Nivel de riesgo más frecuente entre sus distritos.</p>`;
 }
 
 /* ---------- Resumen estadístico ---------- */
@@ -275,31 +279,43 @@ function mostrarResumen() {
   }).join("");
   caja.innerHTML = `<h2>${dep} | RESUMEN ESTADÍSTICO</h2>
     <p>A continuación se presenta el porcentaje de distritos, población, vivienda, establecimientos de salud e instituciones educativas que presentan mayor vulnerabilidad.</p>
-    <div class="graficos">${tarjetas}</div>
-    <p class="nota">Nivel de riesgo Muy Alto por ${nombrePeligro(p)}.</p>`;
+    <div class="graficos">${tarjetas}</div>`;
 }
 
 /* ---------- Mapa ---------- */
-/* Base: todo el Perú por departamentos (siempre visible).
-   Encima: el territorio elegido (departamento, provincia o distrito), resaltado. */
-let capaBase = null, marca = null;
-function dibujarBase() {
+/* Colores = los del mensaje de riesgo.
+   - Sin selección o solo departamento: Perú completo (departamentos coloreados por su nivel más frecuente);
+     con departamento, sus distritos se pintan por su propio nivel y el resto se atenúa.
+   - Con provincia (y distrito): solo el territorio de esa provincia, con el distrito elegido resaltado. */
+const colorNivel = n => COLORES[n] || "#bdbdbd";
+const nivelDe = (u, p) => riesgo[p][u]?.[p === "inundacion" ? "nriesg_inu" : "nriesg_mm"] || "Sin dato";
+function moda(ubigeos, p) {
+  const c = {};
+  ubigeos.forEach(u => { const n = nivelDe(u, p); if (n !== "Sin dato") c[n] = (c[n] || 0) + 1; });
+  const max = Math.max(0, ...Object.values(c));
+  return max ? ORDEN.find(n => c[n] === max) : "Sin dato";   /* empate: el nivel más alto */
+}
+const ubigeosDep = dep => dim.filter(d => d.departamento === dep).map(d => d.ubigeo);
+
+let capaBase = null, boundsPeru = null;
+function dibujarBase(dep, p) {
   capaBase = L.geoJSON(geoDep, {
-    style: () => ESTILO_DEP,
+    style: f => ({ color: "#fff", weight: 1, fillColor: colorNivel(moda(ubigeosDep(f.properties.NOMBDEP), p)), fillOpacity: dep ? 0.3 : 1 }),
     onEachFeature: (f, l) => {
-      l.bindTooltip(f.properties.NOMBDEP, { sticky: true });
-      l.on("click", () => { $("sel-dep").value = f.properties.NOMBDEP; cambioDep(); refrescar(); });
+      const nombre = f.properties.NOMBDEP, nivel = moda(ubigeosDep(nombre), p);
+      l.bindTooltip(`${nombre} · Riesgo ${nivel}`, { sticky: true });
+      l.on("click", () => { $("sel-dep").value = nombre; cambioDep(); refrescar(); });
     }
   }).addTo(mapa);
-  mapa.fitBounds(capaBase.getBounds(), { padding: [10, 10] });
 }
 function refrescarMapa() {
-  if (!capaBase) dibujarBase();
+  const { dep, prov, dist } = sel(), p = peligro();
   if (capa) { mapa.removeLayer(capa); capa = null; }
-  if (marca) { mapa.removeLayer(marca); marca = null; }
-  const { dep, prov, dist } = sel();
+  if (capaBase) { mapa.removeLayer(capaBase); capaBase = null; }
+  if (!boundsPeru) boundsPeru = L.geoJSON(geoDep).getBounds();
+  if (!prov) dibujarBase(dep, p);
   if (!dep) {
-    mapa.fitBounds(capaBase.getBounds(), { padding: [10, 10] });
+    mapa.fitBounds(boundsPeru, { padding: [10, 10] });
     $("nota-mapa").textContent = "";
     return;
   }
@@ -307,10 +323,13 @@ function refrescarMapa() {
   const nombres = Object.fromEntries(dim.map(d => [d.ubigeo, d]));
   const feats = geoDist.features.filter(f => permitidos.has(f.properties.IDDIST));
   capa = L.geoJSON({ type: "FeatureCollection", features: feats }, {
-    style: f => f.properties.IDDIST === dist ? ESTILO_SEL : ESTILO_BASE,
+    style: f => {
+      const sel = f.properties.IDDIST === dist;
+      return { color: sel ? "#000" : "#fff", weight: sel ? 3 : 1, fillColor: colorNivel(nivelDe(f.properties.IDDIST, p)), fillOpacity: 1 };
+    },
     onEachFeature: (f, l) => {
       const d = nombres[f.properties.IDDIST];
-      l.bindTooltip(d ? d.distrito : f.properties.NOMBDIST, { sticky: true });
+      l.bindTooltip(`${d ? d.distrito : f.properties.NOMBDIST} · Riesgo ${nivelDe(f.properties.IDDIST, p)}`, { sticky: true });
       l.on("click", () => {
         if (!d) return;
         $("sel-prov").value = d.provincia; cambioProv(false);
@@ -318,11 +337,9 @@ function refrescarMapa() {
       });
     }
   }).addTo(mapa);
-  /* El mapa completo del Perú se mantiene a la vista; se marca la zona elegida con un punto. */
-  const foco = dist ? capa.getLayers().find(l => l.feature.properties.IDDIST === dist) : capa;
-  if (foco) {
-    marca = L.circleMarker(foco.getBounds().getCenter(), { radius: 7, color: "#000", weight: 2, fillColor: "#ffd400", fillOpacity: 1, interactive: false }).addTo(mapa);
-  }
+  if (dist) { const l = capa.getLayers().find(x => x.feature.properties.IDDIST === dist); if (l) l.bringToFront(); }
+  if (prov && capa.getLayers().length) mapa.fitBounds(capa.getBounds(), { padding: [20, 20] });
+  else mapa.fitBounds(boundsPeru, { padding: [10, 10] });
   const faltan = permitidos.size - feats.length;
   $("nota-mapa").textContent = faltan > 0 ? `${faltan} distrito(s) recientes sin límite en el mapa.` : "";
 }
