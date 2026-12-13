@@ -47,13 +47,22 @@
   .grafico .tipo { font-weight: 700; text-transform: uppercase; font-size: .75rem; }
   .grafico .num { font-size: .78rem; color: #555; }
 
+/* Leyenda y mapa principal (actualizado desde main) */
   .leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: .85rem; }
   .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
   .leyenda i { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
 
-  /* Mapa: ocupa el alto disponible de la ventana */
   #mapa { height: calc(100vh - 215px); min-height: 360px; background: #fff; }
   .nota { font-size: .75rem; color: #555; margin-top: 4px; min-height: 1em; }
+
+  /* Vista y mapa de refugios */
+  .ref-filtros { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .ref-filtros select { font-size: 1rem; padding: 8px; text-transform: uppercase; min-width: 150px; }
+  .ref-filtros select:disabled { opacity: .5; }
+  #ref-resultado { margin-top: 24px; line-height: 1.5; }
+  #ref-resultado table { border-collapse: collapse; margin-top: 10px; width: 100%; max-width: 820px; }
+  #ref-resultado th, #ref-resultado td { border: 1px solid #aaa; padding: 6px 10px; text-align: left; }
+  #mapa-refugio { height: 620px; background: #fff; }
 
   /* ---------- Pestaña: prioridad de atención ---------- */
   #vista-prioridad .explicacion { margin: 0 0 12px; color: #444; line-height: 1.5; max-width: 60ch; }
@@ -146,7 +155,29 @@
 
 </div>
 
-<div id="vista-refugio" hidden></div>
+<div id="vista-refugio" hidden>
+  <h2 class="subtitulo">Puntos de refugio</h2>
+
+  <div class="layout">
+    <section>
+      <div class="filtros">
+        <div class="selectores">
+          <span class="pin">&#128205;</span>
+          <select id="ref-sel-dep"><option value="">Departamento</option></select>
+          <select id="ref-sel-prov" disabled><option value="">Provincia</option></select>
+          <select id="ref-sel-dist" disabled><option value="">Distrito</option></select>
+        </div>
+
+        <div id="ref-resultado"><p>Elige un departamento para ver los puntos de refugio.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div id="mapa-refugio"></div>
+      <div class="nota" id="ref-nota-mapa"></div>
+    </section>
+  </div>
+</div>
 
 <div id="vista-prioridad" hidden>
 <h2 class="subtitulo">Prioridad de atención</h2>
@@ -451,6 +482,195 @@ async function iniciar() {
   }));
   refrescar();
 }
+/* ---------- Pestaña Puntos de refugio con mapa y filtro de sin nombre ---------- */
+let refugiosData = [], refugiosCargados = false;
+let mapaRef = null, capaRefBase = null, capaRefDist = null, capaRefMarcas = null;
+
+const NOMBRES_GENERICOS = new Set(["park", "school", "hospital", "parque", "colegio", "espacio abierto", "espacio recreativo", "estadio"]);
+
+function tieneNombreValido(r) {
+  const nom = String(r.nombre || "").trim();
+  if (!nom) return false;
+  const low = nom.toLowerCase();
+  if (low.includes("sin nombre")) return false;
+  if (NOMBRES_GENERICOS.has(low)) return false;
+  return true;
+}
+
+async function asegurarRefugios() {
+  if (refugiosCargados) return;
+  const raw = await csv("refugios.csv");
+  refugiosData = raw.filter(tieneNombreValido);
+  refugiosCargados = true;
+}
+
+function refSel() {
+  return {
+    dep: $("ref-sel-dep").value,
+    prov: $("ref-sel-prov").value,
+    dist: $("ref-sel-dist").value,
+  };
+}
+
+function refCambioDep() {
+  const { dep } = refSel();
+  llenar($("ref-sel-prov"), unicos(dim.filter(d => d.departamento === dep).map(d => d.provincia)), "Provincia");
+  $("ref-sel-prov").disabled = !dep;
+  refCambioProv(false);
+}
+
+function refCambioProv(actualizar = true) {
+  const { dep, prov } = refSel();
+  const ds = dim.filter(d => d.departamento === dep && d.provincia === prov)
+                .sort((a, b) => a.distrito.localeCompare(b.distrito, "es"));
+  llenar($("ref-sel-dist"), ds, "Distrito", d => d.ubigeo, d => d.distrito);
+  $("ref-sel-dist").disabled = !prov;
+  if (actualizar) refrescarRefugios();
+}
+
+function asegurarMapaRefugio() {
+  if (mapaRef || !geoDep) return;
+  mapaRef = L.map("mapa-refugio", { zoomControl: true, attributionControl: false, zoomSnap: 0.25 });
+  capaRefBase = L.geoJSON(geoDep, {
+    style: () => ESTILO_DEP,
+    onEachFeature: (f, l) => {
+      l.bindTooltip(f.properties.NOMBDEP, { sticky: true });
+      l.on("click", () => {
+        $("ref-sel-dep").value = f.properties.NOMBDEP;
+        refCambioDep();
+        refrescarRefugios();
+      });
+    }
+  }).addTo(mapaRef);
+  capaRefMarcas = L.layerGroup().addTo(mapaRef);
+  mapaRef.fitBounds(capaRefBase.getBounds(), { padding: [10, 10] });
+}
+
+function refrescarMapaRefugios(permitidos, puntosZona) {
+  asegurarMapaRefugio();
+  if (!mapaRef) return;
+  if (capaRefDist) { mapaRef.removeLayer(capaRefDist); capaRefDist = null; }
+  capaRefMarcas.clearLayers();
+
+  const { dep, prov, dist } = refSel();
+  if (!dep) {
+    mapaRef.fitBounds(capaRefBase.getBounds(), { padding: [10, 10] });
+    $("ref-nota-mapa").textContent = "";
+    return;
+  }
+
+  const nombres = Object.fromEntries(dim.map(d => [d.ubigeo, d]));
+  const feats = geoDist.features.filter(f => permitidos.has(f.properties.IDDIST));
+  capaRefDist = L.geoJSON({ type: "FeatureCollection", features: feats }, {
+    style: f => f.properties.IDDIST === dist ? ESTILO_SEL : ESTILO_BASE,
+    onEachFeature: (f, l) => {
+      const d = nombres[f.properties.IDDIST];
+      l.bindTooltip(d ? d.distrito : f.properties.NOMBDIST, { sticky: true });
+      l.on("click", () => {
+        if (!d) return;
+        $("ref-sel-prov").value = d.provincia;
+        refCambioProv(false);
+        $("ref-sel-dist").value = d.ubigeo;
+        refrescarRefugios();
+      });
+    }
+  }).addTo(mapaRef);
+
+  const validosCoord = puntosZona
+    .map(r => ({ ...r, lat: Number(r.latitud), lon: Number(r.longitud) }))
+    .filter(r => !Number.isNaN(r.lat) && !Number.isNaN(r.lon));
+
+  validosCoord.forEach(r => {
+    const marcador = L.circleMarker([r.lat, r.lon], {
+      radius: 6,
+      color: "#000",
+      weight: 1.5,
+      fillColor: "#2ecc71",
+      fillOpacity: 0.95
+    });
+    marcador.bindTooltip(`<b>${r.nombre}</b><br>Tipo: ${r.tipo || "refugio"}`, { sticky: true });
+    marcador.addTo(capaRefMarcas);
+  });
+
+  if (validosCoord.length) {
+    const bounds = L.latLngBounds(validosCoord.map(r => [r.lat, r.lon]));
+    mapaRef.fitBounds(bounds.pad(0.15));
+  } else if (capaRefDist.getLayers().length) {
+    mapaRef.fitBounds(capaRefDist.getBounds(), { padding: [15, 15] });
+  }
+
+  $("ref-nota-mapa").textContent = validosCoord.length
+    ? `${validosCoord.length} punto(s) de refugio con nombre ubicados en el mapa.`
+    : "Sin puntos de refugio con nombre en esta zona.";
+}
+
+function refrescarRefugios() {
+  const { dep, prov, dist } = refSel();
+  const caja = $("ref-resultado");
+  if (!refugiosCargados) return;
+  if (!dep) {
+    caja.innerHTML = `<p>Elige un departamento (o haz clic en el mapa) para ver los puntos de refugio.</p>`;
+    refrescarMapaRefugios(new Set(), []);
+    return;
+  }
+
+  let permitidos, tituloZona;
+  if (dist) {
+    const d = dim.find(x => x.ubigeo === dist);
+    permitidos = new Set([dist]);
+    tituloZona = `${d ? d.distrito : dist} (${prov}, ${dep})`;
+  } else if (prov) {
+    permitidos = new Set(dim.filter(d => d.departamento === dep && d.provincia === prov).map(d => d.ubigeo));
+    tituloZona = `${prov}, ${dep}`;
+  } else {
+    permitidos = new Set(dim.filter(d => d.departamento === dep).map(d => d.ubigeo));
+    tituloZona = dep;
+  }
+
+  const encontrados = refugiosData.filter(r => permitidos.has(String(r.ubigeo || "").trim().padStart(6, "0")));
+  refrescarMapaRefugios(permitidos, encontrados);
+
+  if (!encontrados.length) {
+    caja.innerHTML = `<h2>${tituloZona}</h2><p class="aviso">No hay puntos de refugio con nombre registrados para esta selección.</p>`;
+    return;
+  }
+
+  const filas = encontrados.slice(0, 25).map(r =>
+    `<tr><td>${r.nombre}</td><td>${r.tipo || ""}</td><td>${r.latitud || ""}</td><td>${r.longitud || ""}</td></tr>`
+  ).join("");
+
+  caja.innerHTML = `<h2>${tituloZona}</h2>
+    <p>Puntos de refugio identificados: <b>${encontrados.length}</b>${encontrados.length > 25 ? " (mostrando los primeros 25)" : ""}</p>
+    <table>
+      <tr><th>Nombre</th><th>Tipo</th><th>Latitud</th><th>Longitud</th></tr>
+      ${filas}
+    </table>`;
+}
+
+(function configurarPestanaRefugio() {
+  const btnRefugio = document.querySelector('.pestana[data-tab="refugio"]');
+  if (!btnRefugio) return;
+
+  btnRefugio.addEventListener("click", async () => {
+    try {
+      await asegurarRefugios();
+      if ($("ref-sel-dep").options.length <= 1 && dim.length) {
+        llenar($("ref-sel-dep"), unicos(dim.map(x => x.departamento)), "Departamento");
+      }
+      setTimeout(() => {
+        asegurarMapaRefugio();
+        if (mapaRef) mapaRef.invalidateSize();
+        refrescarRefugios();
+      }, 50);
+    } catch (e) {
+      $("ref-resultado").innerHTML = `<p class="aviso">No se pudo cargar refugios.csv (${e.message}).</p>`;
+    }
+  });
+
+  $("ref-sel-dep").addEventListener("change", () => { refCambioDep(); refrescarRefugios(); });
+  $("ref-sel-prov").addEventListener("change", () => refCambioProv(true));
+  $("ref-sel-dist").addEventListener("change", refrescarRefugios);
+})();
 iniciar();
 </script>
 
