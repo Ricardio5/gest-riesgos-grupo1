@@ -532,6 +532,26 @@ const ESTILO_DEP  = { color: "#fff", weight: 1, fillColor: "#3b6db3", fillOpacit
 const ESTILO_BASE = { color: "#fff", weight: 1, fillColor: "#4a7ec7", fillOpacity: 0.45 };
 const ESTILO_SEL  = { color: "#000", weight: 3, fillColor: "#173a75", fillOpacity: 0.7 };
 
+const TIPOS_ES = {
+  school: "Colegio",
+  park: "Parque",
+  hospital: "Hospital",
+  stadium: "Estadio",
+  recreation_ground: "Espacio recreativo",
+  sports_centre: "Centro deportivo",
+  community_centre: "Local comunal",
+  social_facility: "Centro de apoyo social",
+  townhall: "Municipalidad",
+  assembly_point: "Punto de reunión",
+  espacio_abierto: "Espacio abierto"
+};
+
+function traducirTipo(tipoRaw) {
+  const clave = String(tipoRaw || "").trim().toLowerCase();
+  if (!clave) return "Refugio";
+  return TIPOS_ES[clave] || clave.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+}
+
 function asegurarMapaRefugio() {
   if (mapaRef || !geoDep) return;
   mapaRef = L.map("mapa-refugio", { zoomControl: true, attributionControl: false, zoomSnap: 0.25 });
@@ -592,7 +612,7 @@ function refrescarMapaRefugios(permitidos, puntosZona) {
       fillColor: "#2ecc71",
       fillOpacity: 0.95
     });
-    marcador.bindTooltip(`<b>${r.nombre}</b><br>Tipo: ${r.tipo || "refugio"}`, { sticky: true });
+    marcador.bindTooltip(`<b>${r.nombre}</b><br>Tipo: ${traducirTipo(r.tipo)}`, { sticky: true });
     marcador.addTo(capaRefMarcas);
   });
 
@@ -683,14 +703,30 @@ function refrescarRefugios() {
     return;
   }
 
-  const filas = encontrados.slice(0, 25).map(r =>
-    `<tr><td>${r.nombre}</td><td>${r.tipo || ""}</td><td>${r.latitud || ""}</td><td>${r.longitud || ""}</td></tr>`
-  ).join("");
+  const mapaUbigeo = Object.fromEntries(dim.map(d => [d.ubigeo, d]));
+
+  const filas = encontrados.slice(0, 25).map(r => {
+    const ub = String(r.ubigeo || "").trim().padStart(6, "0");
+    const infoUb = mapaUbigeo[ub];
+    const zonaTexto = infoUb ? `${infoUb.distrito}, ${infoUb.provincia}` : ub;
+    const tieneCoord = r.latitud !== "" && r.longitud !== "" && !Number.isNaN(Number(r.latitud)) && !Number.isNaN(Number(r.longitud));
+    const coordTexto = tieneCoord ? `${Number(r.latitud).toFixed(6)}, ${Number(r.longitud).toFixed(6)}` : "Sin coordenadas";
+    const mapsUrl = tieneCoord ? `https://www.google.com/maps?q=${Number(r.latitud)},${Number(r.longitud)}` : "";
+    const mapsHtml = tieneCoord
+      ? `<div><code>${coordTexto}</code></div><small>${zonaTexto} · <a href="${mapsUrl}" target="_blank" rel="noopener">Abrir en Maps</a></small>`
+      : `<small>${zonaTexto}</small>`;
+
+    return `<tr>
+      <td>${r.nombre}</td>
+      <td>${traducirTipo(r.tipo)}</td>
+      <td>${mapsHtml}</td>
+    </tr>`;
+  }).join("");
 
   caja.innerHTML = `<h2>${tituloZona}</h2>
     <p>Puntos de refugio identificados: <b>${encontrados.length}</b>${encontrados.length > 25 ? " (mostrando los primeros 25)" : ""}</p>
     <table>
-      <tr><th>Nombre</th><th>Tipo</th><th>Latitud</th><th>Longitud</th></tr>
+      <tr><th>Nombre</th><th>Tipo</th><th>Ubicación en Maps</th></tr>
       ${filas}
     </table>`;
 }
