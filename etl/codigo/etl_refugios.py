@@ -12,8 +12,12 @@ DIM_UBIGEO = LOAD_DIR / "dim_ubigeo.csv"
 FUENTE_RESPALDO = FUENTES_DIR / "refugios_base.csv"
 SALIDA_CSV = LOAD_DIR / "refugios.csv"
 
-COLUMNAS_REFUGIOS = ["osm_id", "nombre", "tipo", "latitud", "longitud", "ubigeo"]
+COLUMNAS_REFUGIOS = ["osm_id", "nombre", "tipo", "direccion", "latitud", "longitud", "ubigeo"]
 UMBRAL_MIN_DEP = 20  # Departamentos con menos de este número de puntos se consultan de nuevo
+NOMBRES_GENERICOS_SET = {
+    "park", "school", "hospital", "parque", "colegio",
+    "espacio abierto", "espacio recreativo", "estadio",
+}
 
 ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
@@ -131,7 +135,6 @@ def obtener_bloques_departamentos_faltantes(df_existente: pd.DataFrame) -> list[
     for dep in deps_objetivo:
         if dep in bbox_por_dep:
             s, w, n, e = bbox_por_dep[dep]
-            # Departamentos extensos se dividen en 2x2 para evitar timeouts de Overpass
             area_span = (n - s) * (e - w)
             filas, cols = (2, 2) if area_span > 4.0 else (1, 1)
             for sub in generar_subbloques_bbox((s, w, n, e), filas_lat=filas, cols_lon=cols):
@@ -183,6 +186,37 @@ def limpiar_nombre(nombre_raw: str | None, tipo: str) -> str:
     return limpio
 
 
+def _normalizar_via(via: str) -> str:
+    via_limpia = " ".join(via.split()).strip()
+    if not via_limpia:
+        return ""
+    baja = via_limpia.lower()
+    for prefijos, reemplazo in (
+        (("jr ", "jr. ", "jiron ", "jirón "), "Jr. "),
+        (("av ", "av. ", "avenida "), "Av. "),
+        (("ca ", "ca. ", "cl ", "cl. ", "calle "), "Calle "),
+    ):
+        for p in prefijos:
+            if baja.startswith(p):
+                resto = via_limpia[len(p):].strip()
+                return f"{reemplazo}{resto}" if resto else reemplazo.strip()
+    return via_limpia
+
+
+def construir_direccion(tags: dict) -> str:
+    calle_raw = tags.get("addr:street") or tags.get("addr:place") or ""
+    via = _normalizar_via(str(calle_raw))
+    numero = " ".join(str(tags.get("addr:housenumber") or "").split()).strip()
+    if via and numero:
+        return f"{via} {numero}"
+    if via:
+        return via
+    completa = " ".join(str(tags.get("addr:full") or "").split()).strip()
+    if completa:
+        return _normalizar_via(completa)
+    return ""
+
+
 def normalizar_elementos(data: dict) -> pd.DataFrame:
     filas = []
     for el in data.get("elements", []):
@@ -204,6 +238,7 @@ def normalizar_elementos(data: dict) -> pd.DataFrame:
                 "osm_id": f"{el.get('type', 'elem')}_{el.get('id')}",
                 "nombre": nombre,
                 "tipo": tipo,
+                "direccion": construir_direccion(tags),
                 "latitud": round(float(lat), 6),
                 "longitud": round(float(lon), 6),
                 "ubigeo": pd.NA,
@@ -230,6 +265,7 @@ def cargar_datos_actuales() -> pd.DataFrame:
         if col not in base.columns:
             base[col] = pd.NA
     base = base[COLUMNAS_REFUGIOS].drop_duplicates(subset=["osm_id"]).reset_index(drop=True)
+    base["direccion"] = base["direccion"].astype("object")
     print(f"[BASE] Registros previos conservados: {len(base)}")
     return base
 
@@ -314,6 +350,95 @@ def asignar_ubigeo(df: pd.DataFrame, poligonos: list) -> pd.DataFrame:
     return df
 
 
+def _es_nombre_valido_etl(nombre: object) -> bool:
+    if pd.isna(nombre):
+        return False
+    s = str(nombre).strip()
+    if not s or "sin nombre" in s.lower() or s.lower() in NOMBRES_GENERICOS_SET:
+        return False
+    return True
+
+
+def completar_direcciones_faltantes(df: pd.DataFrame, tam_lote: int = 300) -> pd.DataFrame:
+    if df.empty:
+        return df
+    df = df.copy()
+    df["direccion"] = df["direccion"].astype("object")
+
+    sin_dir = df["direccion"].isna() | (df["direccion"].astype(str).str.strip().isin(["", "nan", "None"]))
+    con_nombre = df["nombre"].apply(_es_nombre_valido_etl)
+    candidatos = df[sin_dir & con_nombre]
+
+    if candidatos.empty:
+        print("[INFO] Todos los refugios con nombre ya tienen direccion evaluada.")
+        return df
+
+    print(f"[DIRECCIONES] Consultando etiquetas de calle/numero para {len(candidatos)} refugios con nombre...")
+    mapa_dir: dict[str, str] = {}
+    ids_lista = candidatos["osm_id"].dropna().astype(str).tolist()
+    total_lotes = (len(ids_lista) - 1) // tam_lote + 1
+
+    for inicio in range(0, len(ids_lista), tam_lote):
+        lote = ids_lista[inicio:inicio + tam_lote]
+        nodos, ways, rels = [], [], []
+        for oid in lote:
+            if "_" not in oid:
+                continue
+            tipo_el, num_id = oid.split("_", 1)
+            if not num_id.isdigit():
+                continue
+            if tipo_el == "node":
+                nodos.append(num_id)
+            elif tipo_el == "way":
+                ways.append(num_id)
+            elif tipo_el == "relation":
+                rels.append(num_id)
+
+        partes_q = []
+        if nodos:
+            partes_q.append(f"node(id:{','.join(nodos)});")
+        if ways:
+            partes_q.append(f"way(id:{','.join(ways)});")
+        if rels:
+            partes_q.append(f"relation(id:{','.join(rels)});")
+        if not partes_q:
+            continue
+
+        consulta = f"[out:json][timeout:35];({''.join(partes_q)});out tags;"
+        for url in ENDPOINTS:
+            try:
+                resp = requests.post(url, data={"data": consulta}, headers=HEADERS, timeout=40)
+                resp.raise_for_status()
+                for el in resp.json().get("elements", []):
+                    oid = f"{el.get('type')}_{el.get('id')}"
+                    dir_calc = construir_direccion(el.get("tags", {}))
+                    if dir_calc:
+                        mapa_dir[oid] = dir_calc
+                break
+            except (requests.RequestException, ValueError):
+                time.sleep(2.0)
+
+        num_lote = inicio // tam_lote + 1
+        print(f"[DIRECCIONES] Lote {num_lote}/{total_lotes} procesado...")
+
+        # Guarda avance cada 20 lotes para no perder progreso si se corta la ejecución
+        if mapa_dir and num_lote % 20 == 0:
+            nuevas_parcial = df["osm_id"].map(mapa_dir)
+            mask_parcial = nuevas_parcial.notna() & (nuevas_parcial.astype(str).str.strip() != "")
+            df.loc[mask_parcial, "direccion"] = nuevas_parcial[mask_parcial].astype(str)
+            guardar_salida(df)
+            print(f"[DIRECCIONES] Guardado parcial ({mask_parcial.sum()} direcciones actualizadas).")
+
+        time.sleep(1.5)
+
+    if mapa_dir:
+        nuevas = df["osm_id"].map(mapa_dir)
+        mask = nuevas.notna() & (nuevas.astype(str).str.strip() != "")
+        df.loc[mask, "direccion"] = nuevas[mask].astype(str)
+        print(f"[DIRECCIONES] Direcciones completadas: {mask.sum()}")
+    return df
+
+
 def guardar_salida(df: pd.DataFrame) -> None:
     df = df[COLUMNAS_REFUGIOS].drop_duplicates(subset=["osm_id"]).reset_index(drop=True)
     df.to_csv(SALIDA_CSV, index=False, encoding="utf-8-sig")
@@ -354,6 +479,7 @@ def main() -> None:
 
     df_final = pd.concat(nuevos_dfs, ignore_index=True) if nuevos_dfs else pd.DataFrame(columns=COLUMNAS_REFUGIOS)
     df_final = asignar_ubigeo(df_final, poligonos)
+    df_final = completar_direcciones_faltantes(df_final)
     guardar_salida(df_final)
     print(f"Listo. Total final en {SALIDA_CSV}: {len(df_final)} registros.")
 

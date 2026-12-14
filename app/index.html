@@ -1154,18 +1154,19 @@
         return;
       }
 
-      const mapaUbigeo = Object.fromEntries(dim.map(d => [d.ubigeo, d]));
-
       const filas = encontrados.slice(0, 25).map(r => {
-        const ub = String(r.ubigeo || "").trim().padStart(6, "0");
-        const infoUb = mapaUbigeo[ub];
-        const zonaTexto = infoUb ? `${infoUb.distrito}, ${infoUb.provincia}` : ub;
         const tieneCoord = r.latitud !== "" && r.longitud !== "" && !Number.isNaN(Number(r.latitud)) && !Number.isNaN(Number(r.longitud));
-        const coordTexto = tieneCoord ? `${Number(r.latitud).toFixed(6)}, ${Number(r.longitud).toFixed(6)}` : "Sin coordenadas";
         const mapsUrl = tieneCoord ? `https://www.google.com/maps?q=${Number(r.latitud)},${Number(r.longitud)}` : "";
-        const mapsHtml = tieneCoord
-          ? `<div><code>${coordTexto}</code></div><small>${zonaTexto} · <a href="${mapsUrl}" target="_blank" rel="noopener">Abrir en Maps</a></small>`
-          : `<small>${zonaTexto}</small>`;
+        const dirAmigable = String(r.direccion || "").trim();
+
+        let mapsHtml = `<small>Sin enlace</small>`;
+        if (dirAmigable && tieneCoord) {
+          mapsHtml = `<div>${dirAmigable}</div><small><a href="${mapsUrl}" target="_blank" rel="noopener">Abrir en Maps</a></small>`;
+        } else if (dirAmigable) {
+          mapsHtml = `<div>${dirAmigable}</div>`;
+        } else if (tieneCoord) {
+          mapsHtml = `<a href="${mapsUrl}" target="_blank" rel="noopener">Abrir en Maps</a>`;
+        }
 
         return `<tr>
           <td>${r.nombre}</td>
