@@ -1,7 +1,14 @@
 # Ante El Niño, El Perú Responde
 
 Aplicación web para consultar el riesgo por inundaciones y movimientos en masa en el Perú, e identificar qué distritos requieren atención prioritaria.
+  
+## Integrantes (Grupo 1)
 
+- Benavides Pezo, Jaime Emilio (jaimemiliobenav)
+- Calderon Ortega, Julio Cesar (juliocesartlv753)
+- Panduro Cruz, Ricardo Joaquin (Ricardio5)
+- Soto Ortega, Fiorella Belen (belen482)
+  
 ## Fuentes de datos
 
 - **Nivel de riesgo:** SIGRID, escenario de verano 2027.
